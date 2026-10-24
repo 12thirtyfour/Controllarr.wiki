@@ -15,7 +15,7 @@ You can pass your API key in two ways:
   ```
 * **Query Parameter**:
   ```http
-  GET http://localhost:7050/api/v3/gameplatform?apikey=your_api_key_here
+  GET http://localhost:7050/api/v5/platform?apikey=your_api_key_here
   ```
 
 ---
@@ -27,46 +27,74 @@ You can pass your API key in two ways:
 
 ---
 
-## 3. Key Gaming Endpoints
+## 3. Core Platform, Game & ROM Endpoints
 
-### 🎮 Game Platforms (`/api/v3/gameplatform`)
-* `GET /api/v3/gameplatform`: List all monitored console platforms, total game counts, and collection strategies.
-* `POST /api/v3/gameplatform`: Add a new console to monitor.
-* `PUT /api/v3/gameplatform/{id}`: Update platform configuration (e.g. change 1G1R region hierarchy).
-* `DELETE /api/v3/gameplatform/{id}`: Remove a console platform.
+### 🎮 Console Platforms (`/api/v3/platform`, `/api/v5/platform`, `/api/v3/gameplatform`)
+* `GET /api/v5/platform` (or `GET /api/v3/platform`): List all monitored console platforms, region statistics, total game counts, and collection strategies (`OneGameOneRom`, `OneGamePerRegionPerConsole`, `Archival`).
+* `GET /api/v5/platform/lookup?term={query}`: Search the built-in 55+ console, add-on, and handheld catalog.
+* `POST /api/v5/platform`: Add a new console platform to your library.
+* `POST /api/v5/platform/import`: Bulk-import existing console platform folders from disk.
+* `PUT /api/v5/platform/{id}`: Update platform configuration (e.g., collection strategy, revision preference, compression toggle, monitored regions).
+* `PUT /api/v5/platform/editor`: Bulk-edit platform settings across multiple consoles.
+* `DELETE /api/v5/platform/{id}`: Remove a console platform from your library.
 
-### 💾 ROM Entries (`/api/v3/romentry`)
-* `GET /api/v3/romentry`: Search or paginate through ingested ROM files and disc images.
-* `GET /api/v3/romentry/{id}`: Retrieve detailed file metadata, CRC32/MD5/SHA-1 checksums, and No-Intro/Redump match status.
-* `DELETE /api/v3/romentry/{id}`: Delete a ROM file from disk and library.
+### 🕹️ Games (`/api/v3/game`, `/api/v5/game`)
+* `GET /api/v5/game?seriesId={platformId}&seasonNumber={regionNumber}`: Retrieve documented games and revisions for a console platform or specific region.
+* `GET /api/v5/game/{id}`: Retrieve metadata, release dates, and wanted status for a specific game entry.
+* `PUT /api/v5/game/{id}`: Toggle wanted (`monitored`) state for a game.
+
+### 💾 ROM Files (`/api/v3/romfile`, `/api/v5/romfile`, `/api/v3/romentry`)
+* `GET /api/v5/romfile?seriesId={platformId}`: List all ingested ROM files and disc images for a platform.
+* `GET /api/v5/romfile/{id}`: Retrieve detailed ROM file metadata, size, quality/verification state, and relative path.
+* `DELETE /api/v5/romfile/{id}`: Delete a ROM file from disk and library.
 
 ### 🔍 Global Game Search (`/api/v3/gamesearch`)
-* `GET /api/v3/gamesearch?term={query}`: Query IGDB metadata across all platforms.
+* `GET /api/v3/gamesearch?term={query}`: Query game catalog and IGDB metadata across all platforms.
 * `POST /api/v3/gamesearch/add`: Smart-add a game directly to your library, auto-provisioning the console platform if necessary.
 
-### 🕹️ Platform BIOS Matrix (`/api/v3/bios`)
-* `GET /api/v3/bios`: List all platform BIOS files, expected checksums, and status (Verified, Missing, Mismatched).
+### 🧩 Platform BIOS Matrix (`/api/v3/bios`)
+* `GET /api/v3/bios`: List all platform BIOS files, expected MD5/SHA-1/CRC32 checksums, and verification status (with strict per-console and per-add-on isolation).
 * `POST /api/v3/bios/scan`: Trigger an immediate disk rescan of your BIOS directory.
+* `POST /api/v3/bios/download`: Queue and download missing system BIOS files for a platform with real-time Activity Queue and History tracking.
+
+### 🔗 Virtual Symlink Libraries (`/api/v3/virtuallibrary`)
+* `GET /api/v3/virtuallibrary`: List configured virtual libraries (`MiSTer`, `RetroArch`, `AnaloguePocket`, `OnionOS`, `Batocera`, `ES-DE`).
+* `POST /api/v3/virtuallibrary/{id}/sync`: Synchronize non-destructive symlinks/hardlinks for a virtual library target.
 
 ### 📤 SD Card Exporter (`/api/v3/sdcardexport`)
-* `GET /api/v3/sdcardexport/profiles`: List available hardware target profiles (MiSTer, Analogue Pocket, OnionOS, EverDrive, etc.).
+* `GET /api/v3/sdcardexport/profiles`: List available hardware target profiles (MiSTer, Analogue Pocket, OnionOS, GarlicOS, EverDrive, ODEs).
 * `POST /api/v3/sdcardexport/start`: Start an SD card export task.
 * `GET /api/v3/sdcardexport/status/{taskId}`: Monitor transfer progress, bytes written, and estimated time remaining.
 
 ### 🏆 RetroAchievements (`/api/v3/retroachievements`)
-* `GET /api/v3/retroachievements/profile`: Retrieve player profile, score, and rank.
-* `GET /api/v3/retroachievements/game/{gameId}`: Retrieve unlocked badges and progression stats for a specific title.
+* `GET /api/v3/retroachievements/library`: Retrieve live player completion progress across your game library.
+* `POST /api/v3/retroachievements/progress`: Query live unlocked badges and hardcore mastery status for a specific title from `retroachievements.org`.
 
-### 🚀 Game Launcher (`/api/v3/gamelauncher`)
-* `POST /api/v3/gamelauncher/play/{romId}`: Launch a title via web Libretro core or trigger the `controllarr://` desktop URI handler.
+### 📅 Release Schedule iCal Feed (`/feed/v5/calendar/Controllarr.ics`)
+* `GET /feed/v5/calendar/Controllarr.ics?apikey={apiKey}`: Subscribe to upcoming and historical game release dates in any iCal-compatible calendar client (`Controllarr Game Release Schedule`).
 
 ---
 
-## 4. Code Examples
+## 4. Database Schema Overview (`controllarr.db`)
+
+Controllarr stores its core domain entities in SQLite (`~/.config/Controllarr/controllarr.db`) or PostgreSQL (`controllarr-main`) using gaming-native table names (migrated automatically in `Migration 242`):
+
+| Table Name | Purpose |
+| :--- | :--- |
+| `Platforms` | Monitored consoles, add-ons, and handhelds, collection strategies (`1G1R` / `Completionist`), compression preferences, and region hierarchy. |
+| `PlatformTranslations` | Localized platform titles and regional console descriptions. |
+| `Games` | Canonical game and revision entries per platform and region (`1` USA, `2` Europe, `3` Japan, `4` World, `5` Homebrew, `6` Hacks & Translations, `7` Other, `0` Unlicensed). |
+| `RomFiles` | Verified ROM and optical disc files on disk (`Size`, `RelativePath`, `Quality`, `ReleaseGroup`, `MediaInfo`). |
+| `PlatformMappings` | Canonical platform and release name alias mappings (`CleanTitle` -> `Platform`). |
+| `DatEntries` | No-Intro, Redump, TOSEC, and HTGDB/SMDB cryptographic hash (`CRC32`, `MD5`, `SHA1`, `SHA256`) catalog records. |
+
+---
+
+## 5. Code Examples
 
 ### cURL: List Monitored Consoles
 ```bash
-curl -X GET "http://localhost:7050/api/v3/gameplatform" \
+curl -X GET "http://localhost:7050/api/v5/platform" \
      -H "X-Api-Key: your_api_key_here" \
      -H "Accept: application/json"
 ```
