@@ -29,12 +29,12 @@ You can pass your API key in two ways:
 
 ## 3. Core Platform, Game & ROM Endpoints
 
-### 🎮 Console Platforms (`/api/v3/platform`, `/api/v5/platform`, `/api/v3/gameplatform`)
+### 🎮 Console Platforms (`/api/v3/platform`, `/api/v5/platform`)
 * `GET /api/v5/platform` (or `GET /api/v3/platform`): List all monitored console platforms, region statistics, total game counts, and collection strategies (`OneGameOneRom`, `OneGamePerRegionPerConsole`, `Archival`).
-* `GET /api/v5/platform/lookup?term={query}`: Search the built-in 55+ console, add-on, and handheld catalog.
-* `POST /api/v5/platform`: Add a new console platform to your library.
+* `GET /api/v5/platform/lookup?term={query}`: Search the built-in 55+ console, add-on, and handheld catalog as well as individual games across No-Intro, Redump, Libretro, IGDB, TheGamesDB, and ScreenScraper.
+* `POST /api/v5/platform`: Add a new console platform (or smart-add a game and its parent platform) to your library.
 * `POST /api/v5/platform/import`: Bulk-import existing console platform folders from disk.
-* `PUT /api/v5/platform/{id}`: Update platform configuration (e.g., collection strategy, revision preference, compression toggle, monitored regions).
+* `PUT /api/v5/platform/{id}`: Update platform configuration (e.g., collection strategy, revision preference, `preferredArchiveFormat` compression setting, monitored regions).
 * `PUT /api/v5/platform/editor`: Bulk-edit platform settings across multiple consoles.
 * `DELETE /api/v5/platform/{id}`: Remove a console platform from your library.
 
@@ -43,16 +43,20 @@ You can pass your API key in two ways:
 * `GET /api/v5/game/{id}`: Retrieve metadata, release dates, and wanted status for a specific game entry.
 * `PUT /api/v5/game/{id}`: Toggle wanted (`monitored`) state for a game.
 
-### 💾 ROM Files (`/api/v3/romfile`, `/api/v5/romfile`, `/api/v3/romentry`)
+### 💾 ROM Files (`/api/v3/romfile`, `/api/v5/romfile`)
 * `GET /api/v5/romfile?seriesId={platformId}`: List all ingested ROM files and disc images for a platform.
 * `GET /api/v5/romfile/{id}`: Retrieve detailed ROM file metadata, size, quality/verification state, and relative path.
 * `DELETE /api/v5/romfile/{id}`: Delete a ROM file from disk and library.
 
-### 🔍 Global Game Search (`/api/v3/gamesearch`)
-* `GET /api/v3/gamesearch?term={query}`: Query game catalog and IGDB metadata across all platforms.
-* `POST /api/v3/gamesearch/add`: Smart-add a game directly to your library, auto-provisioning the console platform if necessary.
+### 🗂️ Metadata Sources, `gamelist.xml` Assets & Local DAT/SMDB Import (`/api/v3/gamemetadata`, `/api/v5/gamemetadata`)
+* `GET /api/v3/gamemetadata/sources`: Retrieve enabled metadata providers (`enableNoIntroLibretro`, `enableHtgdbSmdb`, `enableLaunchBox`, `enableIgdb`, `enableScreenScraper`, `enableTheGamesDb`) and credentials.
+* `POST /api/v3/gamemetadata/sources`: Save metadata provider configuration and credentials.
+* `GET /api/v3/gamemetadata/assets`: Retrieve media asset scraping and `gamelist.xml` generation settings.
+* `POST /api/v3/gamemetadata/assets`: Save media asset toggles and trigger `gamelist.xml` synchronization across all platforms.
+* `GET /api/v3/gamemetadata/dats`: List all locally cached No-Intro/Redump/TOSEC `.dat` and SmokeMonster HTGDB `.txt`/`.smdb` catalogs in `DatFiles`.
+* `POST /api/v3/gamemetadata/dats/import`: Parse and import a local Logiqx XML `.dat`, ClrMamePro `.dat`, or tab-delimited `.txt`/`.smdb` file into `DatFiles` and `DatEntries`.
 
-### 🧩 Platform BIOS Matrix (`/api/v3/bios`)
+### 🧩 Platform BIOS Files (`/api/v3/bios`)
 * `GET /api/v3/bios`: List all platform BIOS files, expected MD5/SHA-1/CRC32 checksums, and verification status (with strict per-console and per-add-on isolation).
 * `POST /api/v3/bios/scan`: Trigger an immediate disk rescan of your BIOS directory.
 * `POST /api/v3/bios/download`: Queue and download missing system BIOS files for a platform with real-time Activity Queue and History tracking.
@@ -70,6 +74,12 @@ You can pass your API key in two ways:
 * `GET /api/v3/retroachievements/library`: Retrieve live player completion progress across your game library.
 * `POST /api/v3/retroachievements/progress`: Query live unlocked badges and hardcore mastery status for a specific title from `retroachievements.org`.
 
+### 🕹️ Libretro & Game Launcher (`/api/v3/gamelauncher`)
+* `GET /api/v3/gamelauncher/settings`: Retrieve Libretro WebAssembly (`EmulatorJS`) and Desktop `RetroArch` configuration and per-platform core mappings.
+* `POST /api/v3/gamelauncher/settings`: Save Libretro & Emulation settings.
+* `GET /api/v3/gamelauncher/{gameId}`: Resolve launch descriptor, core mapping, and ROM streaming URL for a game.
+* `POST /api/v3/gamelauncher/{gameId}/launch`: Launch a game directly in local Desktop `RetroArch` or return its WebAssembly / protocol launch descriptor.
+
 ### 📅 Release Schedule iCal Feed (`/feed/v5/calendar/Controllarr.ics`)
 * `GET /feed/v5/calendar/Controllarr.ics?apikey={apiKey}`: Subscribe to upcoming and historical game release dates in any iCal-compatible calendar client (`Controllarr Game Release Schedule`).
 
@@ -86,7 +96,7 @@ Controllarr stores its core domain entities in SQLite (`~/.config/Controllarr/co
 | `Games` | Canonical game and revision entries per platform and region (`1` USA, `2` Europe, `3` Japan, `4` World, `5` Homebrew, `6` Hacks & Translations, `7` Other, `0` Unlicensed). |
 | `RomFiles` | Verified ROM and optical disc files on disk (`Size`, `RelativePath`, `Quality`, `ReleaseGroup`, `MediaInfo`). |
 | `PlatformMappings` | Canonical platform and release name alias mappings (`CleanTitle` -> `Platform`). |
-| `DatEntries` | No-Intro, Redump, TOSEC, and HTGDB/SMDB cryptographic hash (`CRC32`, `MD5`, `SHA1`, `SHA256`) catalog records. |
+| `DatFiles` & `DatEntries` | No-Intro, Redump, TOSEC, and HTGDB/SMDB cryptographic hash (`CRC32`, `MD5`, `SHA1`, `SHA256`) catalog headers and ROM records. |
 
 ---
 
