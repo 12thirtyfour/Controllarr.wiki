@@ -17,7 +17,65 @@ Controllarr is distributed as a self-contained cross-platform application powere
 
 ---
 
-## 1. Installation on macOS
+## 1. Docker & Docker Compose (`linux/amd64` & `linux/arm64`)
+
+Controllarr includes a production-ready multi-architecture `Dockerfile` and `docker-compose.yml` that bundles the `.NET 10` backend, the compiled React/Vite frontend UI (`/app/bin/UI`), `chdman` (`mame-tools`), `dolphin-tool`, `7z` (`p7zip-full`), `sqlite3`, non-root `PUID`/`PGID` execution (`gosu`), and automatic `/app/package_info` (`UpdateMethod=Docker`) registration.
+
+### Option A: `docker-compose.yml` (Recommended)
+Create a `docker-compose.yml` file (or use the one in the repository root):
+```yaml
+services:
+  controllarr:
+    image: ghcr.io/12thirtyfour/controllarr:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BRANCH: develop
+        VERSION: 5.0.0.0
+    container_name: controllarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - UMASK=002
+      - TZ=America/Chicago
+    ports:
+      - "7050:7050"
+    volumes:
+      - ./config:/config
+      - ./roms:/roms
+      - ./downloads:/downloads
+    restart: unless-stopped
+```
+
+Start the container:
+```bash
+docker compose up -d --build
+```
+
+### Option B: Multi-Architecture Build (`docker buildx`)
+```bash
+docker buildx build \
+  --platform linux/amd64,linux/arm64 \
+  --build-arg BRANCH=develop \
+  --build-arg VERSION=5.0.0.160 \
+  -t ghcr.io/12thirtyfour/controllarr:latest .
+```
+
+### Container Environment Variables & Volumes
+| Variable / Volume | Default | Description |
+|---|---|---|
+| `PUID` | `1000` | User ID under which `/app/bin/Controllarr` runs inside the container |
+| `PGID` | `1000` | Group ID under which `/app/bin/Controllarr` runs inside the container |
+| `UMASK` | `002` | File creation umask for imported ROMs, media assets, and `gamelist.xml` |
+| `TZ` | `UTC` | Container timezone (e.g., `America/Chicago`, `Europe/London`) |
+| `/config` | Volume | Persistent AppData directory (`controllarr.db`, `config.xml`, `logs/`, `MediaCover/`) |
+| `/roms` | Volume | Root folder for curated console platform libraries |
+| `/downloads` | Volume | Staging folder shared with Usenet/BitTorrent download clients |
+
+---
+
+## 2. Installation on macOS
 
 Controllarr provides native packages for both Apple Silicon (M1/M2/M3/M4) and Intel Macs:
 
