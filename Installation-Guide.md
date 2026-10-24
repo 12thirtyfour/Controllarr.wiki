@@ -30,7 +30,7 @@ Controllarr provides native packages for both Apple Silicon (M1/M2/M3/M4) and In
    ```
 3. Run Controllarr:
    ```bash
-   ./Sonarr --nobrowser
+   ./Controllarr --nobrowser
    ```
 4. Access the web interface at **`http://localhost:7050`**.
 
@@ -51,7 +51,7 @@ yarn build
 dotnet build src/Sonarr.sln --configuration Release
 
 # 5. Launch
-./_output/net10.0/Sonarr --nobrowser
+./_output/net10.0/Controllarr --nobrowser
 ```
 
 ---
@@ -78,7 +78,7 @@ dotnet build src/Sonarr.sln --configuration Release
    User=controllarr
    Group=controllarr
    WorkingDirectory=/opt/Controllarr
-   ExecStart=/opt/Controllarr/Sonarr -nobrowser -data=/var/lib/controllarr/
+   ExecStart=/opt/Controllarr/Controllarr -nobrowser -data=/var/lib/controllarr/
    Restart=on-failure
    RestartSec=5
 
@@ -98,7 +98,7 @@ dotnet build src/Sonarr.sln --configuration Release
 ### Option A: Standalone Executable
 1. Download `Controllarr.win-x64.zip` from GitHub Releases.
 2. Extract to `C:\ProgramData\Controllarr` or your preferred location.
-3. Run `Sonarr.exe --nobrowser`.
+3. Run `Controllarr.exe --nobrowser` (or `Controllarr.Console.exe --nobrowser`).
 4. Open your browser and navigate to `http://localhost:7050`.
 
 ### Option B: Windows Service
