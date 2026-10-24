@@ -2,7 +2,7 @@
 
 Welcome to the official documentation and user guide for **Controllarr**, the automated console ROM and game library manager for retro and modern systems.
 
-Controllarr brings the familiar, automated architecture of media managers into the console gaming ecosystem. Whether you are managing an 8-bit cartridge archive, organizing multidisc optical images, curating a clean **1 Game 1 ROM (1G1R)** library, verifying system BIOS files, or preparing an SD card for your favorite flash cart or handheld device, this wiki covers everything you need to know.
+Controllarr brings the familiar, automated architecture of media managers into the console gaming ecosystem. Whether you are defining a streamlined **1 Game 1 ROM (1G1R)** library or maintaining a full **Completionist** preservation archive across all revisions and regions, organizing multi-disc optical images, verifying system BIOS files, or preparing an SD card or Virtual Symlink Library for your favorite flash cart, FPGA, or handheld device, this wiki covers everything you need to know.
 
 ---
 
@@ -13,19 +13,20 @@ Controllarr brings the familiar, automated architecture of media managers into t
 * **[Quick Start Tutorial](Quick-Start)** — Step-by-step walkthrough from adding your first console platform (`/platforms`) to playing your first game.
 
 ### Library Organization & Curation
-* **[1G1R & Curation Modes](1G1R-and-Curation-Modes)** — Detailed guide to the `/platforms` UI routes, Add/Edit Platform dialog curation options, Collection Strategy, Revision Preferences, and Platform Details version grouping.
-* **[Supported Platforms & Regional Model](Supported-Platforms)** — Comprehensive list of supported home consoles, handhelds, short codes, and the 7-Region Model structure (USA, Europe, Japan, World, Homebrew, ROM Hacks, Prototypes).
-* **[Core Concepts & Curation](Core-Concepts)** — Understanding 1G1R curation, region hierarchies, revision preferences, clone lists, and naming formats.
+* **[1G1R & Curation Modes](1G1R-and-Curation-Modes)** — Detailed guide to **Settings → Collection Settings**, the `/platforms` UI routes, Add/Import Platform curation options, **1G1R** vs. **Completionist** library views, and revision preferences.
+* **[Supported Platforms & Regional Model](Supported-Platforms)** — Comprehensive list of supported home consoles, add-ons, handhelds, short codes, and the 8-Region Model structure (USA, Europe, Japan, World, Other Regions, Unlicensed, Aftermarket & Homebrew, Hacks & Translations).
+* **[Core Concepts & Curation](Core-Concepts)** — Understanding flexible collection curation (1G1R & Completionist), drag-and-drop region ordering, revision preferences, and the unified `{Platform}/{Region}/{Game Title}` naming format.
 * **[Ingestion & Hash Verification](Ingestion-and-Hash-Verification)** — How Controllarr scans, verifies, and unpacks ROMs using No-Intro, Redump, and TOSEC DAT checksums (CRC32, MD5, SHA-1).
-* **[Platform BIOS Matrix](Platform-BIOS-Matrix)** — Inspecting, hashing, and managing required system BIOSes and firmwares for optical and cartridge systems.
+* **[Platform BIOS Matrix](Platform-BIOS-Matrix)** — Inspecting, hashing, and auto-downloading required system BIOSes and firmwares with strict per-console and per-add-on isolation.
 
 ### Hardware Sync & Emulation
+* **[Virtual Libraries](Virtual-Libraries)** — Creating live, non-destructive symlinked/junctioned folder structures formatted for MiSTer FPGA, RetroArch, Analogue Pocket, OnionOS, Batocera, and ES-DE.
 * **[Hardware Target Exporter](Hardware-Target-Exporter)** — Exporting curated libraries to SD cards for MiSTer FPGA, Analogue Pocket, OnionOS, GarlicOS, EverDrive, and Optical Drive Emulators (ODEs).
-* **[In-Browser Play & Desktop Emulation](In-Browser-Play-and-Emulators)** — Using the Libretro web player, one-click desktop app hand-off (`controllarr://play/`), and RetroAchievements integration.
+* **[In-Browser Play & Desktop Emulation](In-Browser-Play-and-Emulators)** — Using the Libretro web player, one-click desktop app hand-off (`controllarr://play/`), and live RetroAchievements integration.
 
 ### Acquisition & Automation
 * **[Acquisition & Indexers](Acquisition-and-Indexers)** — Setting up the 3-way acquisition engine: Internet Archive (HTTP/S3), Usenet (Newznab 1000/8000), and BitTorrent (Torznab).
-* **[Download Clients](Download-Clients)** — Configuring Usenet (SABnzbd, NZBGet) and Torrent (qBittorrent, Transmission, Deluge) clients.
+* **[Download Clients](Download-Clients)** — Configuring Usenet (SABnzbd, NZBGet), Torrent (qBittorrent, Transmission, Deluge), and built-in HTTPS download clients.
 
 ### Developers & Advanced Users
 * **[REST API Reference](API-Reference)** — OpenAPI documentation for `/api/v3` and `/api/v5` endpoints, authentication, and webhooks.
@@ -35,8 +36,8 @@ Controllarr brings the familiar, automated architecture of media managers into t
 
 ## 🎯 Controllarr Philosophy
 
-1. **Retail & Canonical First**: Every ROM and disc image is cross-referenced against official No-Intro, Redump, and TOSEC catalogs before categorization.
-2. **Hardware Accuracy**: Directory layouts, filename standards, and FAT32-safe alphabetical splitting follow the proven **Hardware Target Game Database (HTGDB / SMDB)** specifications used across FPGA and flash-cart communities.
-3. **Automated De-Duplication**: Solve ROM hoarding clutter by keeping only the single best version of each title based on customizable regional rules and revision criteria.
-4. **Seamless Acquisition**: Three distinct download protocols (Direct HTTP archives, Usenet, and BitTorrent) prioritized according to your personal ranking.
-5. **Zero Coding Required for Users**: An intuitive web UI providing rich IGDB artwork, screenshots, RetroAchievements badges, and one-click play functionality.
+1. **Flexible Collection Curation**: Define the exact type of library you want to maintain—from a clean **1G1R** set (per-game or per-region) to a comprehensive **Completionist** collection tracking every documented revision, regional variant, prototype, beta, and aftermarket release.
+2. **Retail & Canonical First**: Every ROM and disc image is cross-referenced against official No-Intro, Redump, and TOSEC catalogs before categorization.
+3. **Hardware & Add-On Accuracy**: Directory layouts, strict per-console/add-on BIOS isolation, and FAT32-safe alphabetical splitting follow the proven **Hardware Target Game Database (HTGDB / SMDB)** specifications used across FPGA and flash-cart communities.
+4. **Seamless Acquisition**: Three distinct download protocols (Direct HTTPS archives, Usenet, and BitTorrent) prioritized according to your personal ranking with real-time queue speed and history logging.
+5. **Authentic Console Experience**: Regional hardware photography, 9 retro console UI themes (`NES`, `Famicom`, `SNES`, `Super Famicom`, `Sega Genesis`, `Sega Mega Drive`, `Game Boy DMG-01`, `TurboGrafx-16`, `GameCube`), live RetroAchievements progress, and one-click play functionality.
