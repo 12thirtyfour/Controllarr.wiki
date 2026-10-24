@@ -65,6 +65,7 @@ Titles starting with numbers or symbols are cleanly routed into `# - Numbers/` f
 5. **Select Destination**: Pick the root mount point of your SD card (e.g., `/Volumes/MISTER_SD/` or `E:\`).
 6. **Options**:
    * *Copy System BIOS*: Automatically transfers verified BIOS files from your library to the target firmware folder.
+   * *Copy Media & `gamelist.xml`*: Automatically copies downloaded `<Platform>/media/{box2d,box3d,screenshots,titlescreens,marquee,videos,manuals}/*` artwork and `<Platform>/gamelist.xml` to the target SD card platform directory.
    * *FAT32 Split*: Enable automatic alphabetical subfolder grouping.
    * *Playlist (.m3u) Generation*: Generates playlists for multi-disc games.
 7. Click **Start Export**: Controllarr shows live transfer progress, verifies copied file sizes, and safely unmounts when finished.

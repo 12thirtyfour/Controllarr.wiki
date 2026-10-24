@@ -13,20 +13,21 @@ Controllarr incorporates checksum schemas from the primary preservation authorit
 * **[SmokeMonster HTGDB / SMDB](https://github.com/SmokeMonsterPacks/EverDrive-Packs-Lists-Database)**: Hardware Target Game Database tab-delimited SHA-256 / SHA-1 / MD5 / CRC32 manifests for flash carts and FPGA cores.
 * **[TOSEC (The Official Sector Extended Collection)](https://www.tosecdev.org/)**: Standard for homebrew, educational software, firmware, and alternate revisions.
 
-### Local DAT & SMDB Import (`Settings -> Metadata Sources`)
-In addition to online Libretro / No-Intro / Redump / HTGDB syncs, you can import local **Logiqx XML `.dat`**, **ClrMamePro `.dat`**, and **SmokeMonster HTGDB `.txt` / `.smdb`** files directly from **Settings → Metadata Sources** (via browser file upload or server path) into the local `DatFiles` and `DatEntries` database tables.
+### Local DAT & SMDB Import (`Settings -> Metadata`)
+In addition to online Libretro / No-Intro / Redump / HTGDB syncs, you can import local **Logiqx XML `.dat`**, **ClrMamePro `.dat`**, and **SmokeMonster HTGDB `.txt` / `.smdb`** files directly from **Settings → Metadata** (via browser file upload or server path) into the local `DatFiles` and `DatEntries` database tables. Each catalog is stored as its own `DatFile` record so updates replace only that specific catalog in-place, while Controllarr automatically cross-references all active databases by cryptographic hash (`SHA-256`, `SHA-1`, `MD5`, `CRC32`) and canonical release key (`Region + Normalized Title + Revision`) so duplicates are never populated in platform libraries.
 
 ---
 
-## 2. Checksum Calculation: CRC32, MD5, SHA-1 & SHA-256
+## 2. Checksum Calculation & Automated Download Hash Gate (`CRC32`, `MD5`, `SHA-1` & `SHA-256`)
 
 When a file is ingested (either via automated download client grab or Interactive Manual Import):
 
 1. **Hash Generation**:
-   * Controllarr computes **CRC32**, **MD5**, **SHA-1**, and **SHA-256** hashes for the ROM data (`UnmanagedDiskScanner`).
-2. **Catalog Cross-Referencing**:
-   * Hashes are compared against Controllarr's local `DatEntries` cache (`DatCacheService`).
-   * If a match is found, Controllarr confirms the title, exact revision, region, and high-confidence verified dump status.
+   * Controllarr computes **CRC32**, **MD5**, **SHA-1**, and **SHA-256** hashes for the ROM data (`UnmanagedDiskScanner`), including zero-extraction `.zip` central directory inspection.
+2. **Catalog Cross-Referencing & Automated Queue Hold**:
+   * Hashes are compared against Controllarr's cross-referenced `DatEntries` cache (`DatCacheService`).
+   * **Verified Match**: Controllarr confirms the canonical `Series` (`Platforms`) and `Episode` (`Games`), exact revision, and region, and proceeds with post-processing.
+   * **Unverified Automated Download (`VerifiedRomHashSpecification`)**: If an automated download finishes and its checksum does not match any verified No-Intro, Redump, TOSEC, or SmokeMonster SMDB entry, Controllarr automatically holds the download in the **Activity Queue** with an `Unverified ROM Hash` warning so you can inspect and manually approve or reject it.
 3. **Status Badging**:
    * 🟢 **Verified (Green)**: 100% byte-accurate match with official No-Intro/Redump/SMDB DATs.
    * 🟡 **Unverified / Alternate (Yellow)**: Valid playable ROM, but with a checksum not yet in official DATs (e.g. good homebrew, alternate translation, or undocumented revision).
@@ -38,7 +39,7 @@ When a file is ingested (either via automated download client grab or Interactiv
 
 Controllarr respects both global (`Settings -> Collection -> Compression / Archive Handling`) and per-platform (`PreferredArchiveFormat`) archive preferences during ROM import:
 
-* **ZIP Central Directory Inspection**: For `.zip` files during Manual Import, Controllarr inspects the central directory header to retrieve the CRC32 and stream hashes of contained ROMs *without* extracting the archive to disk.
+* **ZIP Central Directory Inspection**: For `.zip` files during Automated or Manual Import, Controllarr inspects the central directory header to retrieve the CRC32 and stream hashes of contained ROMs *without* extracting the archive to disk.
 * **Extract Archives (`Extract`)**: Automatically extracts `.zip` archives (`ArchiveExtractionService`) into clean uncompressed ROM files upon import.
 * **Keep / Repackage as Single-ROM `.zip` (`Keep` / `zip`)**: Automatically repackages uncompressed cartridge ROMs into clean single-file `.zip` archives (`ArchiveRepackService`) while leaving optical disc formats untouched.
 
@@ -77,6 +78,8 @@ When organizing, moving, or renaming a ROM release (`EpisodeFileMovingService` +
 
 ---
 
-## 7. EmulationStation / Batocera / RetroDeck `gamelist.xml` Export
+## 7. Priority-Cascading Metadata Scrapers & EmulationStation `gamelist.xml` Export
 
-When enabled in **Settings → Metadata**, Controllarr's `GameMediaAssetService` automatically generates a `<Platform Path>/gamelist.xml` manifest whenever a platform is refreshed or a ROM is imported, populating `<path>`, `<name>`, `<desc>`, `<releasedate>`, `<developer>`, `<publisher>`, `<image>`, `<marquee>`, `<video>`, and `<manual>` tags according to your selected media asset toggles.
+In **Settings → Metadata**, you can configure priority order (`1..4`), API rate-limit fail-safes (`MaxRequestsPerMinute` + automatic cooldown on HTTP 429/403/503), credentials, and per-scraper artwork checkboxes (`PublishingMetadata`, `BoxArt2d`, `BoxArt3d`, `Screenshots`, `TitleScreens`, `ClearLogos`, `VideoPreviews`, `ManualsPdf`) for **ScreenScraper.fr**, **IGDB (Twitch Developer API)**, **TheGamesDB (TGDB)**, and **Libretro Thumbnails & LaunchBox Community DB**.
+
+When a ROM is imported (`EpisodeImportedEvent`), `GameMediaAssetService` cascades through enabled scrapers in Priority order to complete any missing assets under `<Platform Path>/media/{box2d,box3d,screenshots,titlescreens,marquee,videos,manuals}/<RomStem>.<ext>` without overwriting existing files, and updates `<Platform Path>/gamelist.xml`.
