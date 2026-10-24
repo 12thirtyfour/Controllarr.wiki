@@ -20,7 +20,7 @@ You can configure your default collection strategy in **Settings** → **Media M
 ### 1. Collection Strategy
 Controls how Controllarr de-duplicates regional releases and variants across the platform catalog:
 
-* **`1G1R (1 Game 1 ROM)`**: Evaluates all released retail dumps for a title against your region hierarchy and monitors only **one** preferred released version per game (or **one per monitored region** when the *Keep 1 Per Monitored Region* checkbox is enabled).
+* **`1G1R (1 Game 1 ROM)`**: Evaluates all released retail dumps for a title against your region hierarchy and monitors only **one** preferred released version per game or per region based on the **`1G1R Scope`** dropdown (`Per Game` or `Per Region`).
 * **`Completionist (All Revisions, Regions & Variants)`**: Disables de-duplication. Controllarr tracks and monitors all available revisions, regional releases, prototypes, betas, demos, and variants in the catalog.
 
 > [!IMPORTANT]

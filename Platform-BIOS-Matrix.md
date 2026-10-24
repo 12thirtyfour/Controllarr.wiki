@@ -40,7 +40,7 @@ When firmware files are missing, Controllarr provides automated retrieval powere
 Beside any missing or unverified BIOS file entry in the matrix or Platform Details page, click **Download Missing** to fetch that specific firmware file directly into `{PlatformPath}/bios/`. Controllarr automatically hashes and verifies the downloaded file upon completion.
 
 ### Bulk "Download Missing BIOS" Button
-At the top of the **BIOS Verification Matrix** and the **System BIOS & Firmware** section, click **Download Missing BIOS** to automatically identify, queue, and download all missing required and optional firmware files across platforms in a single automated batch operation.
+At the top of the **BIOS Verification Matrix** and the **System BIOS & Firmware** section, click **Download Missing BIOS** to automatically identify, queue, and download all missing required and optional firmware files across platforms in a single automated batch operation. All BIOS downloads are tracked in **Activity → Queue** while in progress and logged in **Activity → History** (`Grabbed` and `DownloadFolderImported`) upon completion.
 
 ---
 
