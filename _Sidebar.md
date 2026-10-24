@@ -10,7 +10,7 @@
   * [Supported Platforms](Supported-Platforms)
   * [Core Concepts & Curation](Core-Concepts)
   * [Ingestion & Hash Gating](Ingestion-and-Hash-Verification)
-  * [Platform BIOS Matrix](Platform-BIOS-Matrix)
+  * [BIOS Files](Platform-BIOS-Matrix)
 
 * **Hardware & Emulation**
   * [Hardware Target Exporter](Hardware-Target-Exporter)

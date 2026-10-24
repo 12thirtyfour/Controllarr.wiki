@@ -17,7 +17,7 @@ Controllarr brings the familiar, automated architecture of media managers into t
 * **[Supported Platforms & Regional Model](Supported-Platforms)** — Comprehensive list of supported home consoles, add-ons, handhelds, short codes, and the 8-Region Model structure (USA, Europe, Japan, World, Other Regions, Unlicensed, Aftermarket & Homebrew, Hacks & Translations).
 * **[Core Concepts & Curation](Core-Concepts)** — Understanding flexible collection curation (1G1R & Completionist), drag-and-drop region ordering, revision preferences, and the unified `{Platform}/{Region}/{Game Title}` naming format.
 * **[Ingestion & Hash Verification](Ingestion-and-Hash-Verification)** — How Controllarr scans, verifies, and unpacks ROMs using No-Intro, Redump, and TOSEC DAT checksums (CRC32, MD5, SHA-1).
-* **[Platform BIOS Matrix](Platform-BIOS-Matrix)** — Inspecting, hashing, and auto-downloading required system BIOSes and firmwares with strict per-console and per-add-on isolation.
+* **[BIOS Files](Platform-BIOS-Matrix)** — Inspecting, hashing, and auto-downloading required system BIOSes and firmwares under **Library → BIOS Files** with strict per-console and per-add-on isolation.
 
 ### Hardware Sync & Emulation
 * **[Virtual Libraries](Virtual-Libraries)** — Creating live, non-destructive symlinked/junctioned folder structures formatted for MiSTer FPGA, RetroArch, Analogue Pocket, OnionOS, Batocera, and ES-DE.

@@ -1,8 +1,8 @@
-# Platform BIOS Verification Matrix & Auto-Downloader
+# Platform BIOS Files & Auto-Downloader
 
 Many consoles, add-ons, and handhelds require proprietary system firmware (BIOS) files to boot games, play audio tracks, or run without emulation glitches.
 
-Controllarr includes a built-in **Platform BIOS Verification Matrix** accessible globally under **Settings → BIOS** (and via `/api/v3/bios` and `/api/v5/bios`), as well as directly inside each platform's detail page when that console, add-on, or handheld uses BIOS files.
+Controllarr includes a built-in **BIOS Files** manager accessible globally under **Library → BIOS Files** (`/bios`, as well as `/api/v3/bios` and `/api/v5/bios`), and directly inside each platform's detail page when that console, add-on, or handheld uses BIOS files.
 
 ---
 
