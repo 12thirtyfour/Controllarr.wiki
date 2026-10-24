@@ -8,13 +8,16 @@ Controllarr's ingestion pipeline is built on strict data integrity. Unlike stand
 
 Controllarr incorporates checksum schemas from the primary preservation authorities:
 
-* **[No-Intro](https://www.no-intro.org/)**: Standard for cartridge-based systems (NES, SNES, Genesis, N64, Game Boy, GBA, NDS). Catalogs clean, byte-for-byte authentic ROM dumps.
-* **[Redump](http://redump.org/)**: Standard for optical disc systems (PS1, PS2, Saturn, Dreamcast, GameCube, Wii, Sega CD). Focuses on accurate disc images, cue sheets, and sector tracks.
-* **[SmokeMonster HTGDB / SMDB](https://github.com/SmokeMonsterPacks/EverDrive-Packs-Lists-Database)**: Hardware Target Game Database tab-delimited SHA-256 / SHA-1 / MD5 / CRC32 manifests for flash carts and FPGA cores.
+* **[No-Intro](https://www.no-intro.org/)**: Standard for cartridge-based and handheld systems (NES, FDS, SNES, Satellaview, Genesis, 32X, Master System, Game Gear, N64, 64DD, Game Boy, GBC, GBA, NDS, 3DS, PS Vita, Virtual Boy, TurboGrafx-16 / SuperGrafx, Atari 2600/7800/Lynx/Jaguar, Neo Geo Pocket / Color, WonderSwan / Color).
+  * **Default Decrypted ROM Verification (`NDS`, `3DS`, `Wii U`)**: For Nintendo DS and Nintendo 3DS, Controllarr defaults to **Decrypted** verification databases (`Nintendo - Nintendo DS (Decrypted).dat`, `Nintendo - Nintendo DSi (Decrypted).dat`, `Nintendo - Nintendo 3DS (Decrypted).dat`, `Nintendo - New Nintendo 3DS (Decrypted).dat`, and `Nintendo - Nintendo 3DS (Digital).dat`), with a per-platform **Prefer Encrypted ROM Hashes** (`PreferEncryptedRoms`) toggle in the Add/Edit Platform modal if you prefer encrypted ROM dumps.
+* **[Redump](http://redump.org/)**: Standard for optical disc systems (PS1, PS2, PS3, PSP, Saturn, Dreamcast, GameCube, Wii, Wii U, Sega CD, TurboGrafx-CD, Jaguar CD, Neo Geo CD, Xbox, Xbox 360).
+* **[SmokeMonster HTGDB / SMDB](https://github.com/SmokeMonsterPacks/EverDrive-Packs-Lists-Database)**: Automatically syncs Hardware Target Game Database tab-delimited `SHA-256` / `SHA-1` / `MD5` / `CRC32` manifests (`EverDrive Pack SMDBs/*.txt`) for flash carts, ODEs, and FPGA cores across 22 console and handheld systems (including NeoSD for SNK Neo Geo).
+* **[FinalBurn Neo (`FBNeo`) & Redump Neo Geo CD](https://github.com/libretro/libretro-database)**: Canonical verification for **SNK Neo Geo** home console (AES/MVS `.zip` / `.neo` and Neo Geo CD `.chd` / `.cue`) releases.
+* **[NSWDB (`nswdb.com`)](http://nswdb.com/xml.php)**: Public XML catalog for **Nintendo Switch** cartridge releases (`CRC32`, `TitleID`, region, and revision).
 * **[TOSEC (The Official Sector Extended Collection)](https://www.tosecdev.org/)**: Standard for homebrew, educational software, firmware, and alternate revisions.
 
 ### Local DAT & SMDB Import (`Settings -> Metadata`)
-In addition to online Libretro / No-Intro / Redump / HTGDB syncs, you can import local **Logiqx XML `.dat`**, **ClrMamePro `.dat`**, and **SmokeMonster HTGDB `.txt` / `.smdb`** files directly from **Settings → Metadata** (via browser file upload or server path) into the local `DatFiles` and `DatEntries` database tables. Each catalog is stored as its own `DatFile` record so updates replace only that specific catalog in-place, while Controllarr automatically cross-references all active databases by cryptographic hash (`SHA-256`, `SHA-1`, `MD5`, `CRC32`) and canonical release key (`Region + Normalized Title + Revision`) so duplicates are never populated in platform libraries.
+In addition to online Libretro / No-Intro / Redump / SmokeMonster SMDB / NSWDB syncs, you can import local **Logiqx XML `.dat`**, **ClrMamePro `.dat`**, and **SmokeMonster HTGDB `.txt` / `.smdb`** files directly from **Settings → Metadata** (via browser file upload or server path) into the local `DatFiles` and `DatEntries` database tables. Each catalog is stored as its own `DatFile` record so updates replace only that specific catalog in-place, while Controllarr automatically cross-references all active databases by cryptographic hash (`SHA-256`, `SHA-1`, `MD5`, `CRC32`) and canonical release key (`Region + Normalized Title + Revision`) so duplicates are never populated in platform libraries.
 
 ---
 
@@ -27,7 +30,7 @@ When a file is ingested (either via automated download client grab or Interactiv
 2. **Catalog Cross-Referencing & Automated Queue Hold**:
    * Hashes are compared against Controllarr's cross-referenced `DatEntries` cache (`DatCacheService`).
    * **Verified Match**: Controllarr confirms the canonical `Series` (`Platforms`) and `Episode` (`Games`), exact revision, and region, and proceeds with post-processing.
-   * **Unverified Automated Download (`VerifiedRomHashSpecification`)**: If an automated download finishes and its checksum does not match any verified No-Intro, Redump, TOSEC, or SmokeMonster SMDB entry, Controllarr automatically holds the download in the **Activity Queue** with an `Unverified ROM Hash` warning so you can inspect and manually approve or reject it.
+   * **Unverified Automated Download (`VerifiedRomHashSpecification`)**: If an automated download finishes and its checksum does not match any verified No-Intro, Redump, TOSEC, NSWDB, or SmokeMonster SMDB entry, Controllarr automatically holds the download in the **Activity Queue** with an `Unverified ROM Hash` warning so you can inspect and manually approve or reject it.
 3. **Status Badging**:
    * 🟢 **Verified (Green)**: 100% byte-accurate match with official No-Intro/Redump/SMDB DATs.
    * 🟡 **Unverified / Alternate (Yellow)**: Valid playable ROM, but with a checksum not yet in official DATs (e.g. good homebrew, alternate translation, or undocumented revision).
