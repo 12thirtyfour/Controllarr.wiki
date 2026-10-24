@@ -1,10 +1,13 @@
 # Download Clients
 
-Controllarr connects to your favorite Usenet and BitTorrent download clients to manage active downloads, report live progress, and automatically import completed files.
+Controllarr connects to direct HTTPS archives, Usenet downloaders, and BitTorrent clients to manage active downloads, report live speeds and progress in the Activity Queue, and automatically import completed files into your library.
 
 ---
 
 ## 1. Supported Clients
+
+### Direct HTTPS Client
+* **Internet Archive (`InternetArchive`)**: Built-in concurrent streaming HTTPS downloader with optional S3 credential support (`LOW access:secret`), anonymous fallback, real-time throughput calculation, Activity Queue progress reporting, and automated post-download library import.
 
 ### Usenet Clients
 * **SABnzbd**: Full support for categories, priority queues, and API status monitoring.
@@ -20,28 +23,26 @@ Controllarr connects to your favorite Usenet and BitTorrent download clients to 
 
 ## 2. Configuration & Category Management
 
-To prevent Controllarr downloads from mingling with movies, music, or television shows, configure a dedicated category or tag in your download client:
+To prevent Controllarr downloads from mingling with movies, music, or television shows, configure a dedicated category or working directory in your download client:
 
 1. In Controllarr, navigate to **Settings** → **Download Clients**.
-2. Click **+** and choose your client (e.g., *qBittorrent* or *SABnzbd*).
+2. Click **+** and choose your client (e.g., *Internet Archive*, *qBittorrent*, or *SABnzbd*).
 3. Enter your connection details:
-   * **Host**: IP address or hostname of your client (e.g. `127.0.0.1` or `192.168.1.100`).
+   * **Host / URL**: IP address, hostname, or archive base URL.
    * **Port**: Client's web UI port (e.g., `8080` for qBittorrent, `8085` for SABnzbd).
-   * **Credentials**: Username and password / API Key.
+   * **Credentials**: Username and password / API Key / S3 keys.
    * **Category**: Set to **`games`** or **`controllarr`**.
 4. Click **Test** to ensure Controllarr can communicate with your client, then click **Save**.
 
 ---
 
-## 3. Completed Download Handling
+## 3. Completed Download Handling & Activity History
 
-Controllarr monitors your download client's queue every 60 seconds:
+Controllarr monitors active downloads continuously (and triggers immediate refreshes when built-in HTTPS downloads complete):
 
-1. **Queue Progress**: You can view active download speeds, remaining times, and download states in **Activity** → **Queue**.
-2. **Automated Ingestion**: As soon as a download finishes:
-   * Controllarr detects the completed directory or file.
-   * If the download is a `.zip`, `.7z`, or `.rar` archive, Controllarr unpacks and inspects the payload.
-   * Calculates CRC32/MD5/SHA-1 checksums and matches against No-Intro or Redump DATs.
-   * Moves or hardlinks the verified ROM into your canonical `{Manufacturer}/{Console}/{Region}` root folder.
-   * If configured, triggers `chdman` or `dolphin-tool` to compress raw disc images into `.chd` or `.rvz`.
-   * Tells the download client to remove the finished task or continue seeding according to your ratio rules.
+1. **Activity → Queue**: Displays queued and active downloads across all protocols (`https`, `nzb`, `torrent`), including a live progress bar, remaining time, and real-time download speed (e.g., `00:45 (11.4 MB/s)`).
+2. **Automated Ingestion & Moving**: As soon as a download finishes:
+   * Controllarr detects the completed ROM, archive, or disc image.
+   * Moves or copies the verified ROM into your configured `{Platform Title}/{Region}/{Game Title}` library path (or applies platform-aware compression if **Enable Compression** is checked on the platform).
+   * Synchronizes any configured **Virtual Libraries** if automatic sync on refresh is enabled.
+3. **Activity → History**: Logs every `Grabbed`, `DownloadFolderImported` (downloaded and moved), `EpisodeFileDeleted`, and `DownloadFailed` action across HTTPS, Usenet, and BitTorrent clients alike.

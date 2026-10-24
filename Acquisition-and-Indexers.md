@@ -6,34 +6,35 @@ Controllarr features an automated 3-way acquisition engine designed to search, s
 
 ## 1. The 3-Way Acquisition Protocol Priority
 
-Unlike media managers limited to Usenet and Torrents, Controllarr natively introduces **Direct HTTP / Public Archives** as a primary distribution tier:
+Unlike media managers limited to Usenet and Torrents, Controllarr natively introduces **Direct HTTPS / Public Archives** as a primary distribution tier:
 
-1. **HTTP / Direct Download (Internet Archive)**:
-   * Direct high-speed download from preservation repositories (such as the Internet Archive).
-   * Supports public S3 API authentication.
-   * Completely bypasses P2P ratios and Usenet server subscriptions.
+1. **HTTPS / Direct Download (Internet Archive)**:
+   * Direct high-speed streaming downloads from preservation repositories (such as the Internet Archive).
+   * Supports S3-style API authentication (`Authorization: LOW accessKey:secretKey`) with automatic anonymous fallback.
+   * Reports live download speeds, progress bars, and queued states in **Activity → Queue**, and logs `Grabbed` and `Imported` actions in **Activity → History**.
 2. **Usenet (Newznab)**:
    * Rapid retention and clean binary grabs using NZB files.
-   * Configured specifically for Console and Game categories.
+   * Configured specifically for Console (`1000`) and Misc/ROM (`8000`) categories.
 3. **BitTorrent (Torznab)**:
    * Full P2P indexing via Torznab protocol (compatible with Jackett and Prowlarr).
 
-### Configuring Priority
-In **Settings** → **Acquisition Priority**, you can drag and drop your preferred protocol order (e.g., `HTTP > Usenet > Torrent`). When a game is searched, Controllarr queries all configured indexers but prioritizes grabs according to your ranking.
-
 ---
 
-## 2. Internet Archive (HTTP / S3 Downloader)
+## 2. Internet Archive (HTTPS Indexer & Streaming Downloader)
 
-Controllarr includes a native streaming downloader optimized for the Internet Archive's S3-compatible API:
+Controllarr includes both an **Internet Archive Indexer** (`InternetArchiveIndexer`) and a native **Internet Archive Download Client** (`InternetArchive`):
 
 ### Setup
-1. Go to **Settings** → **Indexers** and click **+ Add Indexer** → **Internet Archive**.
-2. **Settings**:
+1. **Indexer**: Go to **Settings** → **Indexers** and click **+** → **Internet Archive**.
+2. **Download Client**: Go to **Settings** → **Download Clients** and click **+** → **Internet Archive**:
    * **Base URL**: Defaults to `https://archive.org`.
-   * **Access Key / Secret Key**: (Optional) Enter your IA S3 keys from `archive.org/account/s3.php` to access restricted collections or increase bandwidth limits.
-   * **Anonymous Fallback**: If keys are empty or invalid, Controllarr automatically falls back to public anonymous access.
-   * **Preferred Archives**: Specify collections to search first (e.g., curated No-Intro or Redump collection identifiers).
+   * **S3 Access Key / Secret Key**: (Optional) Enter your IA S3 keys from `archive.org/account/s3.php` to access restricted collections or increase bandwidth limits.
+   * **Allow Anonymous Fallback**: If keys are empty or return HTTP 401/403, Controllarr automatically falls back to public anonymous access.
+   * **Preferred Archives**: Specify collection identifiers to prioritize (e.g., curated No-Intro or Redump collection IDs).
+
+### Live Activity Queue & History Tracking
+* Active and queued HTTPS downloads appear in **Activity** → **Queue** with an `https` protocol badge, real-time progress bar, and live transfer speed alongside remaining time (e.g., `01:15 (9.2 MB/s)`).
+* Once finished, Controllarr's Completed Download Handling automatically moves and renames the ROM into your platform/region library folder and logs both the grab and file import in **Activity** → **History**.
 
 ---
 
