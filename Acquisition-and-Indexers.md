@@ -30,7 +30,7 @@ Controllarr includes both an **Internet Archive Indexer** (`InternetArchiveIndex
    * **Base URL**: Defaults to `https://archive.org`.
    * **S3 Access Key / Secret Key**: (Optional) Enter your IA S3 keys from `archive.org/account/s3.php` to access restricted collections or increase bandwidth limits.
    * **Allow Anonymous Fallback**: If keys are empty or return HTTP 401/403, Controllarr automatically falls back to public anonymous access.
-   * **Preferred Archives**: Specify collection identifiers to prioritize (e.g., curated No-Intro or Redump collection IDs).
+   * **Primary Archive URLs**: Paste direct archive item links or identifiers (e.g., `https://archive.org/details/htgdb-gamepacks`). Controllarr queries these archives first directly via the metadata files API to find exact individual ROM files before falling back to global Internet Archive search.
 
 ### Live Activity Queue & History Tracking
 * Active and queued HTTPS downloads appear in **Activity** → **Queue** with an `https` protocol badge, real-time progress bar, and live transfer speed alongside remaining time (e.g., `01:15 (9.2 MB/s)`).
