@@ -25,12 +25,14 @@ Unlike media managers limited to Usenet and Torrents, Controllarr natively intro
 Controllarr includes both an **Internet Archive Indexer** (`InternetArchiveIndexer`) and a native **Internet Archive Download Client** (`InternetArchive`):
 
 ### Setup
-1. **Indexer**: Go to **Settings** → **Indexers** and click **+** → **Internet Archive**.
-2. **Download Client**: Go to **Settings** → **Download Clients** and click **+** → **Internet Archive**:
+1. **Indexer**: Go to **Settings** → **Indexers** and click **+** → **Internet Archive**:
    * **Base URL**: Defaults to `https://archive.org`.
-   * **S3 Access Key / Secret Key**: (Optional) Enter your IA S3 keys from `archive.org/account/s3.php` to access restricted collections or increase bandwidth limits.
-   * **Allow Anonymous Fallback**: If keys are empty or return HTTP 401/403, Controllarr automatically falls back to public anonymous access.
    * **Primary Archive URLs**: Paste direct archive item links or identifiers (e.g., `https://archive.org/details/htgdb-gamepacks`). Controllarr queries these archives first directly via the metadata files API to find exact individual ROM files before falling back to global Internet Archive search.
+   * **S3 Access Key / Secret Key**: (Optional) Enter your IA S3 keys from `archive.org/account/s3.php` to access restricted collections or increase bandwidth limits.
+   * **Require S3 Credentials**: Require valid credentials for acquisition.
+2. **Download Client**: Go to **Settings** → **Download Clients** and click **+** → **Internet Archive**:
+   * **Download Path**: Specify the destination folder for downloaded ROM files (defaults to `AppData/downloads`).
+   * *Note*: Connection URLs, S3 credentials, and primary archive URLs are automatically sourced from your configured Internet Archive Indexer, eliminating duplicate configuration.
 
 ### Live Activity Queue & History Tracking
 * Active and queued HTTPS downloads appear in **Activity** → **Queue** with an `https` protocol badge, real-time progress bar, and live transfer speed alongside remaining time (e.g., `01:15 (9.2 MB/s)`).

@@ -7,7 +7,7 @@ Controllarr connects to direct HTTPS archives, Usenet downloaders, and BitTorren
 ## 1. Supported Clients
 
 ### Direct HTTPS Client
-* **Internet Archive (`InternetArchive`)**: Built-in concurrent streaming HTTPS downloader with optional S3 credential support (`LOW access:secret`), anonymous fallback, real-time throughput calculation, Activity Queue progress reporting, and automated post-download library import.
+* **Internet Archive (`InternetArchive`)**: Built-in concurrent streaming HTTPS downloader with automated S3 credential and archive URL resolution from the configured Internet Archive Indexer, real-time throughput calculation, Activity Queue progress reporting, and automated post-download library import.
 
 ### Usenet Clients
 * **SABnzbd**: Full support for categories, priority queues, and API status monitoring.
