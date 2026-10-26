@@ -15,7 +15,7 @@ This guide covers common questions, performance optimizations, and solutions to 
    yarn build
    ```
 2. Make sure your local repository is updated with the latest changes (`git pull origin develop`), which includes the automatic `../UI` path resolution fix in `PathExtensions.cs`.
-3. Restart Controllarr (`./_output/net10.0/Sonarr --nobrowser`).
+3. Restart Controllarr (`./_output/net10.0/Controllarr --nobrowser`).
 
 ---
 
@@ -41,7 +41,7 @@ This guide covers common questions, performance optimizations, and solutions to 
 **Solution**:
 1. In Controllarr, go to **Settings** → **Indexers** and open your Newznab indexer.
 2. Verify that **Categories** includes **`1000` (Console)** and **`8000` (Other)**.
-3. Test your indexer directly in Controllarr to ensure its API supports `t=search&cat=1000`.
+3. Test your indexer directly in Controllarr to ensure its API supports `t=search&cat=1000`. Controllarr queries games via general search (`t=search`) under console categories without injecting TV-specific season or episode filters.
 
 ---
 
@@ -52,6 +52,7 @@ This guide covers common questions, performance optimizations, and solutions to 
 **Solution**:
 1. Check the [Platform BIOS Matrix](Platform-BIOS-Matrix) for the exact required filename and MD5 checksum.
 2. In Controllarr, click **Scan BIOS Files** to check if Controllarr detects the file under a mismatched name and click **Auto-Rename**.
+3. **Compressed Archive Auto-Extraction**: When using the automated BIOS Downloader, Controllarr automatically extracts `.zip`, `.7z`, and `.gz` archives in a staging folder and verifies the uncompressed raw binary against the target hash. If placing files manually, always copy the uncompressed raw binary directly into `{PlatformPath}/bios/`.
 
 ---
 

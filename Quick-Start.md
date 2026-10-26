@@ -34,7 +34,7 @@ Controllarr organizes game files into structured directory hierarchies according
 4. Choose your **Collection Profile**:
    * **1 Game 1 ROM (1G1R)**: Retains only the best regional release and newest revision, eliminating clone clutter.
    * **Completionist / Preservationist**: Tracks and stores every regional release, revision, and alternate edition.
-5. Click **Save**.
+5. Click **Save** — Controllarr will automatically create the platform's root directory and regional folder structure on disk.
 
 ---
 
@@ -59,10 +59,10 @@ Controllarr can automatically acquire missing titles from three distinct sources
 
 1. Navigate to **Settings** → **Indexers**.
 2. Click **+** to add an indexer:
-   * **Internet Archive**: Enter your public archive endpoints or S3 keys for instant direct HTTP downloads.
-   * **Usenet (Newznab)**: Add your favorite Usenet indexer (such as NZBgeek, DrunkenSlug, or DOGnzb). Controllarr defaults to the **`1000` (Console)** and **`8000` (Other)** categories.
+   * **Internet Archive**: Enter your public archive endpoints or S3 keys for instant direct HTTP downloads. Pre-configured with automatic connection testing and secure download extension filters.
+   * **Usenet (Newznab)**: Select a preset (e.g. NZBgeek, DrunkenSlug, DOGnzb) to auto-populate the provider name. Controllarr routes searches via general queries (`t=search`) directly targeting **`1000` (Console)** and **`8000` (Other)** categories without TV season or episode filtering.
    * **Torznab**: Add your torrent indexer with minimum seed criteria.
-3. Configure your download client in **Settings** → **Download Clients** (SABnzbd, NZBGet, qBittorrent, Transmission, etc.).
+3. Configure your download client in **Settings** → **Download Clients** (Internet Archive HTTP client, SABnzbd, NZBGet, qBittorrent, Transmission, etc.). Download categories default to **`ROMs`**.
 
 ---
 
@@ -72,6 +72,7 @@ Controllarr can automatically acquire missing titles from three distinct sources
 2. Type the name of a title (e.g., *Chrono Trigger* or *Metal Gear Solid*).
 3. Controllarr displays matching titles across all platforms.
 4. Click **+ Add & Search**: Controllarr will auto-provision the platform if not already monitored, dispatch searches across your indexers according to your protocol priority, and notify you when the game is verified and ready.
+5. **Platform-Wide Collections**: When viewing any console details page, click **Search for Collection** (located next to "Search Monitored") to automatically query indexers for full platform packs, complete sets (`@NES2.0`, `[Nintendo - Nintendo 64`, etc.), and 1G1R archives.
 
 ---
 

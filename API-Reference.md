@@ -80,6 +80,16 @@ You can pass your API key in two ways:
 * `GET /api/v3/gamelauncher/{gameId}`: Resolve launch descriptor, core mapping, and ROM streaming URL for a game.
 * `POST /api/v3/gamelauncher/{gameId}/launch`: Launch a game directly in local Desktop `RetroArch` or return its WebAssembly / protocol launch descriptor.
 
+### 🪄 ROM Patcher (`/api/v3/gamemetadata/patches`)
+* `POST /api/v3/gamemetadata/patches/apply`: Apply a cryptographic hash-gated `.ips`, `.bps`, or `.xdelta` / `.vcdiff` patch to a base ROM. When the output matches an item in the library, Controllarr runs it through the standard import flow to catalog and link the game.
+
+### ⚡ System Commands (`/api/v3/command`)
+* `POST /api/v3/command`: Dispatch background tasks and automation commands:
+  * `{"name": "PlatformCollectionSearch", "seriesId": <id>}`: Query indexers specifically for full romsets and complete platform packs.
+  * `{"name": "PlatformSearch", "seriesId": <id>}`: Search all monitored games across a platform.
+  * `{"name": "EpisodeSearch", "episodeIds": [<id>]}`: Search for a specific game release.
+  * `{"name": "UpdateDatCatalogs"}`: Trigger immediate online sync of No-Intro, Redump, TOSEC, SMDB, and NSWDB DAT catalogs.
+
 ### 📅 Release Schedule iCal Feed (`/feed/v5/calendar/Controllarr.ics`)
 * `GET /feed/v5/calendar/Controllarr.ics?apikey={apiKey}`: Subscribe to upcoming and historical game release dates in any iCal-compatible calendar client (`Controllarr Game Release Schedule`).
 
