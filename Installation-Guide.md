@@ -308,7 +308,24 @@ Create a systemd unit file to manage Controllarr as a persistent background daem
 3. Run `Controllarr.exe --nobrowser` (or `Controllarr.Console.exe --nobrowser`).
 4. Open your browser and navigate to `http://localhost:7050`.
 
-### Option B: Windows Service
+### Option B: Building from Source (Windows)
+```powershell
+# 1. Clone and navigate to repository
+git clone https://github.com/12thirtyfour/Controllarr.git
+cd Controllarr
+
+# 2. Build the React frontend SPA
+corepack enable
+yarn build
+
+# 3. Build the .NET backend solution
+dotnet build src/Controllarr.sln --configuration Release
+
+# 4. Launch the application
+.\_output\net10.0\Controllarr.Console.exe --nobrowser
+```
+
+### Option C: Windows Service
 To run Controllarr as a silent background Windows Service:
 ```powershell
 # From an administrative PowerShell prompt:
