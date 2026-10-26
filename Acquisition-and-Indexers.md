@@ -70,6 +70,19 @@ Standard media managers search category `5000` (TV) or `2000` (Movies). In Contr
 
 > [!NOTE]
 > Controllarr's Newznab integration automatically selects these categories by default and prevents TV categories (`5000`) from cluttering your indexer options.
+> Additionally, Newznab indexers feature a built-in **"Filter Non-Game Categories"** toggle (enabled by default) that purges any stray TV (`5000`), movie (`2000`), music (`3000`), or book (`7000`) releases that an indexer might cross-return in multi-category searches.
+
+### Game Title Normalization & Scene Release Matching
+Controllarr automatically strips complex DAT catalog region and language parentheses (such as `Pokemon Ultra Sun (USA) (En,Ja,Fr,De,Es,It,Zh-Hant,Zh-Hans)` -> `Pokemon Ultra Sun`) before querying Newznab indexers via standard `t=search`. The decision engine normalizes dot and underscore delimiters and strips scene release group tags (`-GROUP`), seamlessly matching scene-standard releases like `Pokemon.Ultra.Sun.USA.3DS-SUXXORS` to your monitored game library.
+
+---
+
+## 4. Interactive Search & Release Format Badges
+
+When performing an Interactive Search for an individual game or platform collection:
+* **Format Column**: Replaced the legacy TV "Quality" column with a dedicated **Format** column displaying clean uppercase extension badges (e.g. `3DS`, `CIA`, `CHD`, `ISO`, `SFC`, `NES`, `ZIP`, `7Z`). This provides instant visual clarity on whether a release is a raw ROM, optical disc image, or compressed archive.
+* **Platform Compatibility Gate**: Releases are validated through `PlatformCompatibilityValidator`, ensuring cartridge platforms (such as NES, SNES, N64, Game Boy, GBA, Genesis, 3DS, Switch) reject incompatible disc formats (`.iso`, `.chd`, `.rvz`, `.wbfs`) and other consoles' exclusive extensions.
+* **Format Sorting & Filtering**: The Interactive Search table allows filtering and sorting directly by release format to help you pick the exact container desired for your emulator or flash-cart.
 
 ---
 
