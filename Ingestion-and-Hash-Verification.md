@@ -40,17 +40,29 @@ When a file is ingested (either via automated download client grab or Interactiv
 
 ---
 
-## 3. Ingesting & Repackaging Compressed Archives
+## 3. Ingesting & Repackaging Compressed Archives & Multi-ROM Collections
 
 Controllarr respects both global (`Settings -> Collection -> Compression / Archive Handling`) and per-platform (`PreferredArchiveFormat`) archive preferences during ROM import:
 
+* **Multi-ROM Collection Archives (`@NES2.0.zip`, `1G1R.zip`, Platform Packs)**: When scanning directories containing full collection archives, Controllarr's `UnmanagedDiskScanner` inspects entry headers via central directory traversal and surfaces individual `ManualImportItem` entries for each ROM inside using `${zipPath}#${entryName}` notation. Users can select and import specific games from within an archive without unpacking the entire collection beforehand; Controllarr automatically extracts each chosen ROM to an isolated temporary file and imports it cleanly into the library.
+* **Single-Game Archives & Multi-Track Disc Images**: Archives containing a single game ROM or multi-track optical disc cues (`.cue`, `.gdi`, multi-track `.bin`) are detected and surfaced as unified game entries.
 * **ZIP Central Directory Inspection**: For `.zip` files during Automated or Manual Import, Controllarr inspects the central directory header to retrieve the CRC32 and stream hashes of contained ROMs *without* extracting the archive to disk.
 * **Extract Archives (`Extract`)**: Automatically extracts `.zip` archives (`ArchiveExtractionService`) into clean uncompressed ROM files upon import.
 * **Keep / Repackage as Single-ROM `.zip` (`Keep` / `zip`)**: Automatically repackages uncompressed cartridge ROMs into clean single-file `.zip` archives (`ArchiveRepackService`) while leaving optical disc formats untouched.
+* **BIOS Archive Verification**: When downloading or scanning compressed BIOS archives (`.zip`, `.gz`, `.7z`), Controllarr inspects inside the archive to compute the uncompressed payload's MD5 and SHA-1 checksums, extracting the raw BIOS file to its canonical uncompressed name rather than rejecting the archive due to container hash mismatches.
 
 ---
 
-## 4. Header Detection & Stripping
+## 4. Recursive Folder Ingestion & Region Isolation
+
+When adding a library root folder (`/add/import`) or executing an Interactive Import:
+* **Region & Bucket Folder Isolation**: Regional directories (`USA`, `Europe`, `Japan`, `World`, `Asia`, `No-Intro`, `Redump`, `1G1R`, `Packs`, etc.) are recognized as organization buckets and are never falsely presented as standalone platforms.
+* **Platform Autodetection**: Controllarr autodetects the platform for each file or directory by querying cryptographic hashes against active DAT catalogs (`DatCacheService.FindPlatformByHash`), evaluating platform-exclusive file extensions (`.nes`, `.sfc`, `.z64`, `.gba`, `.3ds`, `.md`, etc.), or inspecting directory and collection package tags.
+* **Non-Game File Filtering**: Video and non-game files (`.mkv`, `.mp4`, `.avi`, `.txt`, `.nfo`, etc.) are completely filtered from the media pipeline.
+
+---
+
+## 5. Header Detection & Stripping
 
 Legacy backup units (such as Super Magicom, Wild Card, or Doctor V64) frequently prepended 16-byte or 512-byte hardware copier headers to ROM files:
 
@@ -60,7 +72,7 @@ Legacy backup units (such as Super Magicom, Wild Card, or Doctor V64) frequently
 
 ---
 
-## 5. Disc Image Compression (`chdman` & `dolphin-tool`) & Multi-Disc `.m3u` Playlists
+## 6. Disc Image Compression (`chdman` & `dolphin-tool`) & Multi-Disc `.m3u` Playlists
 
 Optical disc games (`.bin`/`.cue`, `.gdi`, or raw `.iso`) take up immense disk space. When compression (`ConvertDiscs` or platform `chd`/`rvz`) is enabled, Controllarr's `DiscCompressionService` automatically converts disc images during import:
 
@@ -76,14 +88,14 @@ Optical disc games (`.bin`/`.cue`, `.gdi`, or raw `.iso`) take up immense disk s
 
 ---
 
-## 6. Sidecar Battery Save & Patch File Mobility
+## 7. Sidecar Battery Save & Patch File Mobility
 
 When organizing, moving, or renaming a ROM release (`EpisodeFileMovingService` + `SidecarSaveService`):
 * Controllarr automatically detects and moves/copies sidecar battery saves, states, and soft-patches (`.srm`, `.sav`, `.eep`, `.fla`, `.sra`, `.state`, `.ips`, `.bps`, `.ups`) alongside the parent ROM, renaming them to match the new ROM filename stem so you never lose in-game progress.
 
 ---
 
-## 7. Priority-Cascading Metadata Scrapers & EmulationStation `gamelist.xml` Export
+## 8. Priority-Cascading Metadata Scrapers & EmulationStation `gamelist.xml` Export
 
 In **Settings → Metadata**, you can configure priority order (`1..4`), API rate-limit fail-safes (`MaxRequestsPerMinute` + automatic cooldown on HTTP 429/403/503), credentials, and per-scraper artwork checkboxes (`PublishingMetadata`, `BoxArt2d`, `BoxArt3d`, `Screenshots`, `TitleScreens`, `ClearLogos`, `VideoPreviews`, `ManualsPdf`) for **ScreenScraper.fr**, **IGDB (Twitch Developer API)**, **TheGamesDB (TGDB)**, and **Libretro Thumbnails & LaunchBox Community DB**.
 
@@ -91,7 +103,7 @@ When a ROM is imported (`EpisodeImportedEvent`), `GameMediaAssetService` cascade
 
 ---
 
-## 8. Cryptographic Hash-Gated Romhack & Translation Patching Pipeline (`.ips`, `.bps`, `.xdelta` / `VCDIFF`)
+## 9. Cryptographic Hash-Gated Romhack & Translation Patching Pipeline (`.ips`, `.bps`, `.xdelta` / `VCDIFF`)
 
 Controllarr includes a native, zero-dependency patching engine (`RomPatchingService`) that applies fan translation and ROM hack patches onto verified retail base ROMs without modifying your clean retail 1G1R files:
 
