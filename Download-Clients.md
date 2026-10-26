@@ -7,7 +7,7 @@ Controllarr connects to direct HTTPS archives, Usenet downloaders, and BitTorren
 ## 1. Supported Clients
 
 ### Direct HTTPS Client
-* **Internet Archive (`InternetArchive`)**: Built-in concurrent streaming HTTPS downloader with automated S3 credential and archive URL resolution from the configured Internet Archive Indexer, real-time throughput calculation, Activity Queue progress reporting, and automated post-download library import.
+* **Internet Archive (InternetArchive)**: Built-in concurrent streaming HTTPS downloader with automated S3 credential and archive URL resolution from the configured Internet Archive Indexer, real-time throughput calculation, Activity Queue progress reporting, optional full game package downloading, and automated post-download library import.
 
 ### Usenet Clients
 * **SABnzbd**: Full support for categories, priority queues, and API status monitoring.
@@ -33,6 +33,7 @@ To prevent Controllarr downloads from mingling with movies, music, or television
    * **Credentials**: Username and password / API Key / S3 keys.
    * **Category**: Set to **`games`** or **`controllarr`**.
 4. Click **Test** to ensure Controllarr can communicate with your client, then click **Save**.
+   * **Allow Full Game Packages** (*Internet Archive only*): When enabled (default), permits Controllarr to acquire full platform sets (.zip / .7z / HTGDB / SMDB / 1G1R) from Internet Archive when a significant portion of a platform library is missing.
 
 ---
 

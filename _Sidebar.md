@@ -12,6 +12,7 @@
   * [Ingestion & Hash Gating](Ingestion-and-Hash-Verification)
   * [BIOS Files](Platform-BIOS-Matrix)
 
+  * [ROM Patcher](Ingestion-and-Hash-Verification#8-cryptographic-hash-gated-romhack--translation-patching-pipeline-ips-bps-xdelta--vcdiff)
 * **Hardware & Emulation**
   * [Hardware Target Exporter](Hardware-Target-Exporter)
   * [In-Browser Play & Launchers](In-Browser-Play-and-Emulators)

@@ -1,4 +1,4 @@
-# Acquisition & Indexers
+﻿# Acquisition & Indexers
 
 Controllarr features an automated 3-way acquisition engine designed to search, score, and grab game releases from multiple distinct distribution networks.
 
@@ -30,6 +30,8 @@ Controllarr includes both an **Internet Archive Indexer** (`InternetArchiveIndex
    * **Primary Archive URLs**: Paste direct archive item links or identifiers (e.g., `https://archive.org/details/htgdb-gamepacks`). Controllarr queries these archives first directly via the metadata files API to find exact individual ROM files before falling back to global Internet Archive search.
    * **S3 Access Key / Secret Key**: (Optional) Enter your IA S3 keys from `archive.org/account/s3.php` to access restricted collections or increase bandwidth limits.
    * **Require S3 Credentials**: Require valid credentials for acquisition.
+   * **Direct API Connection Testing**: Clicking **Test** directly probes Internet Archive metadata and API search endpoints with your configured credentials, avoiding false-positive Usenet category validation errors.
+   * **Fail Download Options**: The 3 fail-download security filters (Executables, Potentially Dangerous, and User Defined Extensions) are enabled by default out-of-the-box.
 2. **Download Client**: Go to **Settings** → **Download Clients** and click **+** → **Internet Archive**:
    * **Download Path**: Specify the destination folder for downloaded ROM files (defaults to `AppData/downloads`).
    * *Note*: Connection URLs, S3 credentials, and primary archive URLs are automatically sourced from your configured Internet Archive Indexer, eliminating duplicate configuration.
