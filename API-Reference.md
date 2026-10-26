@@ -90,6 +90,13 @@ You can pass your API key in two ways:
   * `{"name": "EpisodeSearch", "episodeIds": [<id>]}`: Search for a specific game release.
   * `{"name": "UpdateDatCatalogs"}`: Trigger immediate online sync of No-Intro, Redump, TOSEC, SMDB, and NSWDB DAT catalogs.
 
+### ⚙️ Media Management & Naming Settings (`/api/v5/settings/naming`, `/api/v5/settings/mediamanagement`)
+* `GET /api/v5/settings/naming`: Retrieve unified path and naming configuration (`standardGameFormat`, `dailyGameFormat`, `renameGames`, `colonReplacementFormat`, `multiGameStyle`).
+* `PUT /api/v5/settings/naming`: Update naming configuration for cartridge, handheld, and disc-based game organization.
+* `GET /api/v5/settings/naming/examples`: Generate real-time filename sample previews based on configured naming tokens.
+* `GET /api/v5/settings/mediamanagement`: Retrieve file management options (`autoUnmonitorPreviouslyDownloadedGames`, `gameTitleRequired`, `copyUsingHardlinks`, `recycleBin`).
+* `PUT /api/v5/settings/mediamanagement`: Update file management and disk handling configuration.
+
 ### 📅 Release Schedule iCal Feed (`/feed/v5/calendar/Controllarr.ics`)
 * `GET /feed/v5/calendar/Controllarr.ics?apikey={apiKey}`: Subscribe to upcoming and historical game release dates in any iCal-compatible calendar client (`Controllarr Game Release Schedule`).
 
