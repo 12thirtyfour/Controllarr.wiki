@@ -82,6 +82,8 @@ When adding a new indexer from a preset template (such as NZBgeek, DrunkenSlug, 
 
 In addition to searching for individual missing games, Controllarr provides a dedicated **"Search for Collection"** button on every Platform Details page (located at the top action bar next to "Search Monitored"):
 * Triggers a targeted `PlatformCollectionSearchCommand` that queries configured Usenet, Torrent, and Internet Archive indexers specifically for full ROM collections, 1G1R archives, and complete platform sets.
+* Dispatches platform-level collection naming conventions (`@{shortName}`, `[{libretroSystemName}`, `{platform} complete`, `{platform} romset`, `{platform} full set`, `1g1r`, `no-intro`, `redump`) across configured categories rather than splitting the search across individual regions.
+* Automatically queries Newznab and Usenet indexers with general searches (`t=search`) under console categories (1000+), omitting TV-specific episode and season filters to ensure full package releases are captured.
 * Allows rapidly populating new or sparse platform libraries with full verified collections in a single operation.
 
 ---

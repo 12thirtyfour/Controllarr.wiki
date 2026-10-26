@@ -39,6 +39,7 @@ When firmware files are missing, Controllarr provides automated retrieval powere
 
 ### Per-File "Download" Button & Bulk "Download Missing BIOS"
 Click **Download** beside any individual BIOS entry or **Download Missing BIOS** in the section header to fetch missing firmware files directly into `{PlatformPath}/bios/`.
+* When firmware files are downloaded packaged inside compressed archives (`.zip`, `.7z`, `.gz`), Controllarr automatically unpacks them to a staging directory first and verifies the uncompressed raw binary against the expected MD5 and SHA-1 checksums before placing the verified file into the platform library.
 * All BIOS downloads are tracked in **Activity → Queue** while in progress (with live download speed) and logged in **Activity → History** (`Grabbed` and `DownloadFolderImported`) upon completion.
 
 ---
