@@ -106,7 +106,7 @@ yarn install
 yarn build
 
 # 4. Build .NET backend
-dotnet build src/Sonarr.sln --configuration Release
+dotnet build src/Controllarr.sln --configuration Release
 
 # 5. Launch
 ./_output/net10.0/Controllarr --nobrowser
@@ -181,7 +181,7 @@ yarn --cwd frontend install
 yarn --cwd frontend build
 
 # 3. Build the .NET backend solution (Release configuration)
-dotnet build src/Sonarr.sln --configuration Release
+dotnet build src/Controllarr.sln --configuration Release
 
 # 4. Publish deployment package to /opt/Controllarr
 sudo mkdir -p /opt/Controllarr

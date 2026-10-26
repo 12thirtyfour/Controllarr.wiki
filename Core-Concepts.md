@@ -12,6 +12,7 @@ Controllarr's web interface organizes video game systems under platform manageme
 
 * **`/platforms`**: Platform Index view listing all added console systems, authentic hardware photographs (by Evan-Amos), statistics, and global system health.
 * **`/platforms/:titleSlug`**: Platform Details view for an individual console, add-on, or handheld (e.g., `/platforms/nes`, `/platforms/fds`, or `/platforms/genesis`), featuring an oversized 70%-opacity hardware backdrop in the header and collapsible regional sections.
+* **`/patcher` (Library → ROM Patcher)**: Dedicated ROM Patcher interface for applying cryptographic hash-gated `.ips`, `.bps`, and `.xdelta` patches to base ROMs. When a patched ROM matches an item in your library, Controllarr automatically triggers the standard import flow.
 * **`/settings/collection`**: Dedicated **Collection Settings** page for configuring default collection strategy (1G1R or Completionist), 1G1R scope, revision preferences, unofficial content defaults, and drag-and-drop region ordering.
 
 ---
@@ -91,3 +92,13 @@ In **Settings → Media Management**, Controllarr provides a single unified **Li
 | `{Disc}` | Game & ROM | `Disc 1` |
 | `{Original Title}` | Original Dump | `Legend of Zelda, The (USA) (Rev 1)` |
 | `{Original Filename}` | Original Dump | `Legend of Zelda, The (USA) (Rev 1).nes` |
+
+---
+
+## 6. Library Hygiene & Automated Workflow Behaviors
+
+* **Pure Game Filtering**: Non-game catalog entries, placeholder markers (such as `@Place SPC Pack Here`), test dumps, and utility packs are automatically filtered out during DAT catalog ingestion so that only genuine playable games populate your platform libraries.
+* **Precise Partial Date Representation**: If release metadata lacks exact day or month precision, Controllarr populates and displays only the confirmed accuracy (e.g., `1994` or `Nov 1994`) rather than falsifying dates to `Dec 31`.
+* **Automatic Platform Folder Creation**: Adding a new platform automatically creates its designated directory structure on disk immediately upon confirmation.
+* **Streamlined Platform Dialogs**: The obsolete TV "Cutoff Unmet" option has been removed from platform addition dialogs.
+* **Comprehensive Full Console Monitoring**: Toggling full console monitoring marks all regional and unofficial sections—including Unlicensed, ROM Hacks & Translations, and Homebrew & Aftermarket—as monitored.

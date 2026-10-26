@@ -46,4 +46,4 @@ Controllarr monitors active downloads continuously (and triggers immediate refre
    * Controllarr detects the completed ROM, archive, or disc image.
    * Moves or copies the verified ROM into your configured `{Platform Title}/{Region}/{Game Title}` library path (or applies platform-aware compression if **Enable Compression** is checked on the platform).
    * Synchronizes any configured **Virtual Libraries** if automatic sync on refresh is enabled.
-3. **Activity → History**: Logs every `Grabbed`, `DownloadFolderImported` (downloaded and moved), `EpisodeFileDeleted`, and `DownloadFailed` action across HTTPS, Usenet, and BitTorrent clients alike.
+3. **Activity → History**: Logs every `Grabbed`, `DownloadFolderImported` (downloaded and moved), `RomFileDeleted`, and `DownloadFailed` action across HTTPS, Usenet, and BitTorrent clients alike.

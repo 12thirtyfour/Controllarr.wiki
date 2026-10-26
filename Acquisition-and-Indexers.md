@@ -1,4 +1,4 @@
-﻿# Acquisition & Indexers
+# Acquisition & Indexers
 
 Controllarr features an automated 3-way acquisition engine designed to search, score, and grab game releases from multiple distinct distribution networks.
 
@@ -73,7 +73,20 @@ Standard media managers search category `5000` (TV) or `2000` (Movies). In Contr
 
 ---
 
-## 4. Torrent Indexers (Torznab)
+### Automatic Preset Naming
+When adding a new indexer from a preset template (such as NZBgeek, DrunkenSlug, or DOGnzb), Controllarr automatically pre-populates the indexer's **Name** field with the selected provider's canonical title, eliminating repetitive manual typing.
+
+---
+
+## 4. Platform Collection Search ("Search for Collection")
+
+In addition to searching for individual missing games, Controllarr provides a dedicated **"Search for Collection"** button on every Platform Details page (located at the top action bar next to "Search Monitored"):
+* Triggers a targeted `PlatformCollectionSearchCommand` that queries configured Usenet, Torrent, and Internet Archive indexers specifically for full ROM collections, 1G1R archives, and complete platform sets.
+* Allows rapidly populating new or sparse platform libraries with full verified collections in a single operation.
+
+---
+
+## 5. Torrent Indexers (Torznab)
 
 Controllarr connects to any Torznab indexer, including self-hosted aggregators like **Prowlarr** and **Jackett**.
 
