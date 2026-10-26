@@ -114,19 +114,145 @@ dotnet build src/Sonarr.sln --configuration Release
 
 ---
 
-## 2. Installation on Linux
+## 3. Installation & Building from Source on Linux
 
-### Option A: Standalone Service
-1. Download the appropriate tarball (e.g., `Controllarr.linux-x64.tar.gz` or `Controllarr.linux-arm64.tar.gz`).
-2. Extract to `/opt/Controllarr`:
+Controllarr runs natively on any modern Linux distribution with glibc 2.27+ (`x86_64`, `aarch64`, `armhf`) or musl libc (`Alpine Linux`).
+
+### System Prerequisites
+
+#### 1. .NET 10.0 SDK
+Controllarr requires the .NET 10.0 SDK to compile and run the backend from source:
+* **Ubuntu / Debian**:
+  ```bash
+  sudo apt-get update && sudo apt-get install -y curl libicu-dev
+  curl -sSL https://dot.net/v1/dotnet-install.sh | bash /dev/stdin --channel 10.0 --install-dir /usr/share/dotnet
+  sudo ln -sf /usr/share/dotnet/dotnet /usr/bin/dotnet
+  ```
+* **Fedora / RHEL**:
+  ```bash
+  sudo dnf install -y dotnet-sdk-10.0
+  ```
+* **Arch Linux / Manjaro**:
+  ```bash
+  sudo pacman -S --needed dotnet-sdk-10.0
+  ```
+
+#### 2. Node.js (v20+ / v24+) & Yarn
+Required to compile the React 19 / TypeScript single-page frontend UI:
+* **Ubuntu / Debian**:
+  ```bash
+  curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+  sudo apt-get install -y nodejs
+  sudo corepack enable
+  corepack prepare yarn@stable --activate
+  ```
+* **Fedora**:
+  ```bash
+  sudo dnf install -y nodejs
+  sudo corepack enable
+  corepack prepare yarn@stable --activate
+  ```
+* **Arch Linux**:
+  ```bash
+  sudo pacman -S --needed nodejs npm yarn
+  ```
+
+#### 3. Recommended Auxiliary Tools (Compression & Extraction)
+To enable automatic disc conversion (`.cue`/`.bin` -> `.chd`, `.iso` -> `.rvz`) and `.7z`/`.rar` archive extraction:
+* **Ubuntu / Debian**: `sudo apt-get install -y mame-tools p7zip-full sqlite3`
+* **Fedora**: `sudo dnf install -y mame-tools p7zip p7zip-plugins sqlite`
+* **Arch Linux**: `sudo pacman -S --needed mame-tools p7zip sqlite`
+
+---
+
+### Option A: Building from Source (Step-by-Step)
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/12thirtyfour/Controllarr.git
+cd Controllarr
+
+# Switch to develop branch (latest active staging/development code)
+git checkout develop
+
+# 2. Build the React frontend SPA
+corepack enable
+yarn --cwd frontend install
+yarn --cwd frontend build
+
+# 3. Build the .NET backend solution (Release configuration)
+dotnet build src/Sonarr.sln --configuration Release
+
+# 4. Publish deployment package to /opt/Controllarr
+sudo mkdir -p /opt/Controllarr
+sudo dotnet publish src/NzbDrone.Console/Controllarr.Console.csproj \
+  --configuration Release \
+  --output /opt/Controllarr \
+  --no-self-contained
+
+# Copy the compiled frontend UI distribution into the published application directory
+sudo cp -r _output/UI /opt/Controllarr/UI
+```
+
+---
+
+### Option B: Pre-Compiled Binary Release
+
+1. Download the latest release tarball from [Releases](https://github.com/12thirtyfour/Controllarr/releases) (e.g., `Controllarr.linux-x64.tar.gz` or `Controllarr.linux-arm64.tar.gz`).
+2. Extract directly to `/opt/Controllarr`:
    ```bash
    sudo mkdir -p /opt/Controllarr
    sudo tar -xvf Controllarr.linux-x64.tar.gz -C /opt/Controllarr/
-   sudo chown -R $USER:$USER /opt/Controllarr
    ```
-3. (Optional) Create a `systemd` service for background daemon execution:
+
+---
+
+### Step-by-Step: Creating a Dedicated Service User & Setting Permissions
+
+For security, **never run Controllarr as `root`**. Create a dedicated, unprivileged system account (`controllarr`) with its own home/AppData directory:
+
+#### 1. Create the `controllarr` System User and Group
+```bash
+# Create dedicated system user and group with nologin shell and home at /var/lib/controllarr
+sudo useradd -r -s /usr/sbin/nologin -d /var/lib/controllarr -m -U controllarr
+```
+
+#### 2. Configure Shared Storage Permissions (Optional)
+If your ROM libraries or download staging folders are shared with other media applications or download clients (such as SABnzbd, qBittorrent, or Transmission), add the `controllarr` user to your shared storage group (e.g., `media`):
+```bash
+sudo usermod -a -G media controllarr
+```
+
+#### 3. Set Directory Ownership & Permissions
+Separate application binaries (owned by `root` so they cannot be modified by the service) from AppData state and game libraries:
+```bash
+# Application binaries: owned by root, readable/executable by all
+sudo chown -R root:root /opt/Controllarr
+sudo chmod -R 755 /opt/Controllarr
+
+# AppData / database directory: owned exclusively by controllarr:controllarr
+sudo mkdir -p /var/lib/controllarr
+sudo chown -R controllarr:controllarr /var/lib/controllarr
+sudo chmod 750 /var/lib/controllarr
+
+# Ensure game library and download staging paths are readable and writable
+# (Adjust paths to match your actual library and download mount points)
+sudo chown -R controllarr:controllarr /data/roms /data/downloads
+sudo chmod -R 775 /data/roms /data/downloads
+```
+
+---
+
+### Configuring & Running as a Systemd Service
+
+Create a systemd unit file to manage Controllarr as a persistent background daemon:
+
+1. Create `/etc/systemd/system/controllarr.service`:
+   ```bash
+   sudo nano /etc/systemd/system/controllarr.service
+   ```
+2. Paste the following configuration:
    ```ini
-   # /etc/systemd/system/controllarr.service
    [Unit]
    Description=Controllarr ROM Library Manager
    After=network.target
@@ -135,23 +261,46 @@ dotnet build src/Sonarr.sln --configuration Release
    Type=simple
    User=controllarr
    Group=controllarr
+   UMask=0002
    WorkingDirectory=/opt/Controllarr
    ExecStart=/opt/Controllarr/Controllarr -nobrowser -data=/var/lib/controllarr/
    Restart=on-failure
    RestartSec=5
+   TimeoutStopSec=20
+   KillMode=process
 
    [Install]
    WantedBy=multi-user.target
    ```
-4. Enable and start the service:
+   *Explanation of flags*:
+   * `-nobrowser`: Prevents Controllarr from attempting to launch an X11/Wayland browser window on startup.
+   * `-data=/var/lib/controllarr/`: Points Controllarr to its dedicated persistent AppData directory for databases (`controllarr.db`), logs, and settings (`config.xml`).
+   * `UMask=0002`: Ensures imported ROMs and media assets are group-writable.
+
+3. Reload systemd, enable the service to start automatically on boot, and start it immediately:
    ```bash
    sudo systemctl daemon-reload
    sudo systemctl enable --now controllarr
    ```
 
+4. Verify service status and inspect real-time application logs:
+   ```bash
+   # Check service status
+   sudo systemctl status controllarr
+
+   # Follow live application log output
+   sudo journalctl -u controllarr -f
+   ```
+
+5. Open your web browser and navigate to:
+   ```text
+   http://localhost:7050
+   ```
+   *(Or replace `localhost` with your Linux server's LAN IP address).*
+
 ---
 
-## 3. Installation on Windows
+## 4. Installation on Windows
 
 ### Option A: Standalone Executable
 1. Download `Controllarr.win-x64.zip` from GitHub Releases.
@@ -169,7 +318,7 @@ Start-Service Controllarr
 
 ---
 
-## 4. Database Selection: SQLite vs. PostgreSQL
+## 5. Database Selection: SQLite vs. PostgreSQL
 
 Controllarr features a dual-database architecture:
 
@@ -195,7 +344,7 @@ Controllarr will automatically apply all schema migrations (Migrations 237–241
 
 ---
 
-## 5. Reverse Proxy Configuration
+## 6. Reverse Proxy Configuration
 
 If hosting Controllarr behind a reverse proxy (e.g., `https://games.yourdomain.com`), configure URL rewriting and WebSocket support for SignalR:
 
