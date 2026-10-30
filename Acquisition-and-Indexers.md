@@ -110,3 +110,17 @@ Controllarr connects to any Torznab indexer, including self-hosted aggregators l
 2. Enter the **URL** and **API Key** provided by your Torznab indexer or Prowlarr.
 3. Configure **Minimum Seeders** (defaults to 1) to prevent grabbing stalled or dead torrents.
 4. **Reject Blocklisted Hashes**: Automatically blocks known bad torrent info-hashes.
+
+---
+
+## 6. Interactive Search Format Badging & TV/Video Release Filtering
+
+### Interactive Search "Format" Column
+Controllarr eliminates the legacy TV "Quality" column in Interactive Search and replaces it with a clean **Format** column displaying uppercase extension badges (e.g., `.ZIP`, `.7Z`, `.CHD`, `.ISO`, `.SFC`, `.NES`, `.3DS`, `.CIA`):
+* Directly surfaces the packaging and disc/ROM structure of releases to help identify the exact dump type.
+* Supports sorting and filtering by file format across Interactive Search results.
+
+### Automated TV and Video Release Elimination
+To prevent non-game TV episodes and movie releases from bleeding into game search results:
+* **Strict Non-Game Filter (`FilterNonGameCategories`)**: Indexers automatically discard video and TV categories (`5000-5999`, `2000-2999`).
+* **Title Regex Validation (`PlatformCompatibilityValidator.IsTvOrVideoRelease`)**: Incoming reports with TV episode tags (`S01E01`, `1x01`), video codec identifiers (`HDTV`, `XviD`, `x264`, `x265`, `WEB-DL`), or anime release group tags are automatically filtered out during RSS syncs and rejected by the Download Decision Engine.
