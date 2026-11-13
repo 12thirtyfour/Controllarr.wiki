@@ -1,5 +1,9 @@
 # Welcome to the Controllarr Wiki
 
+> [!WARNING]
+> **Beta Software (`v1.0.0-beta.1`) — Do Not Use on an Established Library**  
+> Controllarr is currently in **Beta**. Do **not** trust beta builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
+
 Welcome to the official documentation and user guide for **Controllarr**, the automated console ROM and game library manager for retro and modern systems.
 
 Controllarr brings the familiar, automated architecture of media managers into the console gaming ecosystem. Whether you are defining a streamlined **1 Game 1 ROM (1G1R)** library or maintaining a full **Completionist** preservation archive across all revisions and regions, organizing multi-disc optical images, verifying system BIOS files, or preparing an SD card or Virtual Symlink Library for your favorite flash cart, FPGA, or handheld device, this wiki covers everything you need to know.

@@ -58,3 +58,16 @@ When opening any platform page (`/platforms/:titleSlug`), **all regional section
 
 * **In `1G1R` Mode**: Displays **only the single winning retail ROM row** per game (no `+N versions` button), giving you a clean 1-Game-1-ROM list.
 * **In `Completionist` Mode**: Groups all revisions, regional variants, betas, and prototypes of each game under a single primary row with an expandable **`+N versions`** button (`+X versions` / `Hide versions`) so you can expand and inspect or monitor every documented dump of that title on demand.
+
+---
+
+## Platform Monitoring Options & Trickle-Up Behavior
+
+When adding or editing a platform, you can choose how Controllarr monitors ROMs:
+* **`All ROMs`**: Monitors all retail and non-retail entries in the catalog.
+* **`Default Region`**: Monitors only titles in your configured primary/default region.
+* **`All Retail`**: Monitors all retail releases across regions (excluding prototypes, betas, demos, homebrew, and hacks).
+* **`Non-Retail`**: Monitors non-retail releases (homebrew, translations, hacks, prototypes, betas).
+* **`None`**: Adds the platform without monitoring any ROMs automatically.
+
+Toggling monitoring on an individual ROM trickles up to mark its parent region and platform as monitored without cascading down to unmonitored sibling ROMs.

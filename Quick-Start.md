@@ -1,5 +1,9 @@
 # Quick Start Tutorial
 
+> [!WARNING]
+> **Beta Software (`v1.0.0-beta.1`) — Do Not Use on an Established Library**  
+> Do **not** trust beta builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
+
 This guide takes you through setting up Controllarr, adding your first game console, scanning your existing collection, and downloading or playing a title.
 
 ---
@@ -28,13 +32,14 @@ Controllarr organizes game files into structured directory hierarchies according
 
 ## Step 3: Add Your First Game Platform
 
-1. In the sidebar, click **Consoles** (or **Game Platforms**).
+1. In the sidebar, click **Library** (`/platforms`).
 2. Click **+ Add Platform**.
 3. Select the console you want to manage (e.g., *Super Nintendo Entertainment System*, *PlayStation*, or *Game Boy Advance*).
 4. Choose your **Collection Profile**:
    * **1 Game 1 ROM (1G1R)**: Retains only the best regional release and newest revision, eliminating clone clutter.
    * **Completionist / Preservationist**: Tracks and stores every regional release, revision, and alternate edition.
-5. Click **Save** — Controllarr will automatically create the platform's root directory and regional folder structure on disk.
+5. Choose your **Monitor** option (`All ROMs`, `Default Region`, `All Retail`, `Non-Retail`, or `None`) and optionally check **Start search for missing ROMs** (which searches for platform collection packages first).
+6. Click **Add Platform** — Controllarr will automatically create the platform's root directory and regional folder structure on disk.
 
 ---
 
@@ -72,12 +77,13 @@ Controllarr can automatically acquire missing titles from three distinct sources
 2. Type the name of a title (e.g., *Chrono Trigger* or *Metal Gear Solid*).
 3. Controllarr displays matching titles across all platforms.
 4. Click **+ Add & Search**: Controllarr will auto-provision the platform if not already monitored, dispatch searches across your indexers according to your protocol priority, and notify you when the game is verified and ready.
-5. **Platform-Wide Collections**: When viewing any console details page, click **Search for Collection** (located next to "Search Monitored") to automatically query indexers for full platform packs, complete sets (`@NES2.0`, `[Nintendo - Nintendo 64`, etc.), and 1G1R archives.
+5. **Platform-Wide Collections vs. Single ROMs**: On any platform details page, **Search Monitored** searches for individual monitored ROMs, while **Collection Search** queries indexers for full platform packs, complete sets (`@NES2.0`, `[Nintendo - Nintendo 64`, etc.), and 1G1R archives. Multi-game `.zip` collection archives are automatically extracted and verified per-ROM on import.
 
 ---
 
 ## Step 7: Play or Export!
 
-* **In-Browser Play**: Click the green **Play** button on any supported 8-bit, 16-bit, or handheld title to boot it directly in your browser.
+* **In-Browser Play**: Click the **Play** button on any supported 8-bit, 16-bit, or handheld **ROM entry** to boot it directly in your browser.
+* **Activity & Utilities**: Monitor live transfer **Speed**, **Progress**, **Time Left**, and live importing stages (`Extracting`, `Verifying`, `Compressing`, `Moving`, `Copying`) in **Activity → Queue**, review imported releases with their **Source** in **Activity → History**, and access **BIOS Files**, **ROM Patcher**, **Virtual Libraries**, and **SD Card Exporter** under **Activity → Utilities**.
 * **Desktop Launcher**: Click **Launch in Emulator** to trigger a native emulator session on your PC or Mac via `controllarr://play/{gameId}`.
 * **SD Card Exporter**: Click **Export to SD** to transfer your curated collection formatted specifically for your flash cart, MiSTer, or handheld!

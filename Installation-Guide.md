@@ -1,5 +1,9 @@
 # Installation Guide
 
+> [!WARNING]
+> **Beta Software (`v1.0.0-beta.1`) — Do Not Use on an Established Library**  
+> Do **not** trust beta builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
+
 Controllarr is distributed as a self-contained cross-platform application powered by the .NET 10 runtime and a modern React/Vite single-page application.
 
 ---
@@ -26,13 +30,13 @@ Create a `docker-compose.yml` file (or use the one in the repository root):
 ```yaml
 services:
   controllarr:
-    image: ghcr.io/12thirtyfour/controllarr:latest
+    image: ghcr.io/12thirtyfour/controllarr:1.0.0-beta.1
     build:
       context: .
       dockerfile: Dockerfile
       args:
-        BRANCH: develop
-        VERSION: 5.0.0.0
+        BRANCH: main
+        VERSION: 1.0.0-beta.1
     container_name: controllarr
     environment:
       - PUID=1000

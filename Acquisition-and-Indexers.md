@@ -37,8 +37,10 @@ Controllarr includes both an **Internet Archive Indexer** (`InternetArchiveIndex
    * *Note*: Connection URLs, S3 credentials, and primary archive URLs are automatically sourced from your configured Internet Archive Indexer, eliminating duplicate configuration.
 
 ### Live Activity Queue & History Tracking
-* Active and queued HTTPS downloads appear in **Activity** → **Queue** with an `https` protocol badge, real-time progress bar, and live transfer speed alongside remaining time (e.g., `01:15 (9.2 MB/s)`).
-* Once finished, Controllarr's Completed Download Handling automatically moves and renames the ROM into your platform/region library folder and logs both the grab and file import in **Activity** → **History**.
+* Active and queued downloads appear in **Activity** → **Queue** with a protocol badge (`https`, `usenet`, `torrent`), a dedicated **Speed** column before **Progress** and **Time Left**, and live importing stage indicators (`Extracting`, `Verifying`, `Compressing`, `Moving`, `Copying`).
+* Multi-game collection `.zip` archives are automatically extracted on import, and each individual ROM is cryptographically verified against the catalog before being moved/renamed into your library.
+* Completed imports are logged in **Activity** → **History** with a **Source** column matching **Queue**.
+* **Utilities** (BIOS Files, ROM Patcher, Virtual Libraries, SD Card Exporter, etc.) is located directly under **Activity** in the sidebar.
 
 ---
 
@@ -69,7 +71,7 @@ Standard media managers search category `5000` (TV) or `2000` (Movies). In Contr
   * `8020`: Hashed ROM Sets
 
 > [!NOTE]
-> Controllarr's Newznab integration automatically selects these categories by default and prevents TV categories (`5000`) from cluttering your indexer options.
+> Controllarr's Newznab integration automatically selects these categories by default and prevents TV categories (`5000`) from cluttering your indexer options. Even when entering a custom Newznab URL whose `/api?t=caps` endpoint returns empty or non-console categories, Controllarr preserves the default console categories (`1000` / `8000`).
 > Additionally, Newznab indexers feature a built-in **"Filter Non-Game Categories"** toggle (enabled by default) that purges any stray TV (`5000`), movie (`2000`), music (`3000`), or book (`7000`) releases that an indexer might cross-return in multi-category searches.
 
 ### Game Title Normalization & Scene Release Matching
