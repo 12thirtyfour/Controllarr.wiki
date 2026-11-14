@@ -1,7 +1,7 @@
 # Installation Guide
 
 > [!WARNING]
-> **Beta Software (`v1.0.0-beta.1`) — Do Not Use on an Established Library**  
+> **Beta Software (`v1.0.0-beta.2`) — Do Not Use on an Established Library**  
 > Do **not** trust beta builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
 
 Controllarr is distributed as a self-contained cross-platform application powered by the .NET 10 runtime and a modern React/Vite single-page application.
@@ -65,6 +65,40 @@ docker buildx build \
   --build-arg VERSION=5.0.0.160 \
   -t ghcr.io/12thirtyfour/controllarr:latest .
 ```
+
+### Option C: TrueNAS SCALE (Custom App YAML with iX Volume)
+On TrueNAS SCALE (24.10+ Electric Eel or newer), you can deploy Controllarr as a **Custom App** via YAML with the primary `/config` data directory stored in a TrueNAS-managed **iX Volume**, while mapping your ZFS datasets for `/roms` and `/downloads`:
+
+```yaml
+services:
+  controllarr:
+    image: ghcr.io/12thirtyfour/controllarr:1.0.0-beta.2
+    container_name: controllarr
+    restart: unless-stopped
+    environment:
+      - PUID=568
+      - PGID=568
+      - UMASK=002
+      - TZ=America/Chicago
+    ports:
+      - "7050:7050"
+    volumes:
+      # Primary app data (DB, DAT cache, settings, BIOS, logs) in an iX Volume
+      - controllarr_config:/config
+      # Update these host paths to match your TrueNAS ZFS datasets
+      - /mnt/YOUR_POOL/roms:/roms
+      - /mnt/YOUR_POOL/downloads:/downloads
+
+volumes:
+  controllarr_config:
+```
+
+**TrueNAS Deployment Notes:**
+* **iX Volume**: Defining `controllarr_config` under top-level `volumes:` instructs TrueNAS SCALE to automatically provision and manage it as an **iX Volume** inside your `ix-apps` dataset.
+* **`PUID` / `PGID`**: `568` is TrueNAS SCALE's built-in `apps` user/group. Adjust these if your `roms` or `downloads` datasets use different ACL/ownership permissions.
+* **Image Tag**: Uses `1.0.0-beta.2` (or change to `:latest` to track the newest release tag).
+* **Dataset Paths**: Replace `/mnt/YOUR_POOL/roms` and `/mnt/YOUR_POOL/downloads` with your actual TrueNAS ZFS dataset paths before deploying.
+* **Web UI**: Once deployed, access Controllarr at `http://<TRUENAS_IP>:7050`.
 
 ### Container Environment Variables & Volumes
 | Variable / Volume | Default | Description |
