@@ -30,7 +30,7 @@ Create a `docker-compose.yml` file (or use the one in the repository root):
 ```yaml
 services:
   controllarr:
-    image: ghcr.io/12thirtyfour/controllarr:1.0.0-beta.1
+    image: ghcr.io/12thirtyfour/controllarr:latest
     build:
       context: .
       dockerfile: Dockerfile
