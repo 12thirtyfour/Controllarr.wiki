@@ -72,7 +72,7 @@ On TrueNAS SCALE (24.10+ Electric Eel or newer), you can deploy Controllarr as a
 ```yaml
 services:
   controllarr:
-    image: ghcr.io/12thirtyfour/controllarr:1.0.0-beta.2
+    image: ghcr.io/12thirtyfour/controllarr:latest
     container_name: controllarr
     restart: unless-stopped
     environment:
@@ -96,7 +96,7 @@ volumes:
 **TrueNAS Deployment Notes:**
 * **iX Volume**: Defining `controllarr_config` under top-level `volumes:` instructs TrueNAS SCALE to automatically provision and manage it as an **iX Volume** inside your `ix-apps` dataset.
 * **`PUID` / `PGID`**: `568` is TrueNAS SCALE's built-in `apps` user/group. Adjust these if your `roms` or `downloads` datasets use different ACL/ownership permissions.
-* **Image Tag**: Uses `1.0.0-beta.2` (or change to `:latest` to track the newest release tag).
+* **Image Tag**: Uses `:latest` so TrueNAS automatically pulls the newest published release on update (or pin a specific tag like `1.0.0-beta.2.1` if preferred).
 * **Dataset Paths**: Replace `/mnt/YOUR_POOL/roms` and `/mnt/YOUR_POOL/downloads` with your actual TrueNAS ZFS dataset paths before deploying.
 * **Web UI**: Once deployed, access Controllarr at `http://<TRUENAS_IP>:7050`.
 
