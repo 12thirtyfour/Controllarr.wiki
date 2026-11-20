@@ -42,7 +42,7 @@ services:
       - PUID=1000
       - PGID=1000
       - UMASK=002
-      - TZ=America/Chicago
+      - TZ=UTC
     ports:
       - "7050:7050"
     volumes:
@@ -79,7 +79,7 @@ services:
       - PUID=568
       - PGID=568
       - UMASK=002
-      - TZ=America/Chicago
+      - TZ=UTC
     ports:
       - "7050:7050"
     volumes:
