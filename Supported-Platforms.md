@@ -39,7 +39,7 @@ Each platform's catalog is partitioned into ten HTGDB-aligned regional and conte
 | **7** | `9` | **Translations** | Fan translation patches and community localization builds | Hash-gated against HTGDB/SMDB / TOSEC |
 | **8** | `6` | **ROM Hacks** | Quality-of-life ROM hacks and community overhauls | Hash-gated against HTGDB/SMDB / TOSEC |
 | **9** | `7` | **Utilities** | Test, aging, diagnostic, sound-test, and calibration cartridges/discs | HTGDB/SMDB / No-Intro / Redump / TOSEC |
-| **10** | `11` | **Magazines & Books** | Electronic periodicals, comics, and reference titles (grouped under one primary title with individual releases folded as **`Issue ...`** versions) | HTGDB/SMDB / Redump / TOSEC |
+| **10** | `8` | **Books, Magazines, and Samplers** | Electronic periodicals, comics, reference titles, and sampler discs (`Interactive CD Sampler`, `PlayStation Underground`, `Famitsu Wave`), grouped under one primary title with individual releases folded as **`Issue ...`** versions | HTGDB/SMDB / Redump / TOSEC |
 
 *(Notes: Regions are assigned strictly from authoritative DAT/DB metadata — **zero heuristic guessing** — with HTGDB/SMDB taking precedence and cross-DB fallback to the next verification database when needed, defaulting unregionalized entries strictly to **Other Regions**. Pre-release **Betas, Prototypes, Demos, Samples, and Revisions** are folded as versions under their parent retail game inside its geographic region and are never considered for 1G1R).*
 

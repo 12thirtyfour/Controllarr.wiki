@@ -48,7 +48,7 @@ Controllarr partitions platform catalogs following the **Hardware Target Game Da
 8. **Translations** (`9`) — Fan-translated ROMs and community localization builds (Hash-gated)
 9. **ROM Hacks** (`6`) — Community ROM hacks and gameplay modifications (Hash-gated)
 10. **Utilities** (`7`) — Test, aging, diagnostic, sound-test, and calibration cartridges/discs
-11. **Magazines & Books** (`11`) — Electronic periodicals, comics, and reference titles, grouping monthly/numbered releases under one primary title with individual releases folded as **`Issue ...`** versions
+11. **Books, Magazines, and Samplers** (`8`) — Electronic periodicals, comics, reference titles, and sampler discs (`Interactive CD Sampler`, `PlayStation Underground`, `Famitsu Wave`), grouping monthly/numbered issues under one primary title with individual releases folded as **`Issue ...`** versions
 
 ### Strict DAT/DB-Only Region Assignment & Cross-DB Fallback
 Controllarr assigns regions strictly from authoritative DAT/DB metadata — **zero heuristic guessing** from language tags (`(Ja)`, `(En,Fr,De)`), unparenthesized title substrings, or GameTDB `gameId` characters:
