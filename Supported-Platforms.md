@@ -1,6 +1,6 @@
 # Supported Platforms & Regional Model
 
-Controllarr organizes video game console, handheld, and hardware add-on libraries using a standardized **8-Region Model**, canonical No-Intro/Redump/TOSEC DAT catalogs, and automatic **Regional Console Aliases**.
+Controllarr organizes video game console, handheld, and hardware add-on libraries using a standardized **HTGDB 10-Region Model**, canonical No-Intro/Redump/TOSEC/SMDB/NSWDB catalogs, and automatic **Regional Console Aliases**.
 
 ---
 
@@ -24,22 +24,24 @@ Gaming hardware was frequently marketed under different names across North Ameri
 
 ---
 
-## The 8-Region Model & Custom Ordering
+## The HTGDB 10-Region Model & Custom Ordering
 
-Each platform's catalog is partitioned into eight distinct regional and content sections. You can customize the display and 1G1R priority order of these sections at any time via drag-and-drop in **Settings** → **Media Management** → **Platform Region & Section Ordering**:
+Each platform's catalog is partitioned into ten HTGDB-aligned regional and content sections (plus **BIOS**). You can customize the display and 1G1R priority order of these sections at any time via drag-and-drop in **Settings** → **Collection Settings** → **Platform Region & Section Ordering**:
 
-| Default Order | Section Name | Description | Default Monitored | Verification / Source |
+| Default Order | Region # | Section Name | Description | Verification / Source |
 |---|---|---|---|---|
-| **1** | **USA** | Commercial retail releases for North America (NTSC-U) | Enabled (`true`) | Unified No-Intro / Redump DATs |
-| **2** | **Europe** | Commercial retail releases for European / PAL territories | Enabled (`true`) | Unified No-Intro / Redump DATs |
-| **3** | **Japan** | Commercial retail releases for Japan (NTSC-J) | Enabled (`true`) | Unified No-Intro / Redump DATs |
-| **4** | **World / International** | Global releases and multi-region dumps | Enabled (`true`) | Unified No-Intro / Redump DATs |
-| **5** | **Other Regions** | Official releases from Asia, Korea, China, Taiwan, Brazil, Australia, Canada, Latin America, Spain, France, Germany, Italy, etc. | Disabled (`false`) | Unified No-Intro / Redump DATs |
-| **6** | **Unlicensed** | Era-authentic unlicensed releases (`(Unl)`, `(Pirate)`, Tengen, Camerica, Wisdom Tree, Color Dreams, Sachen, AVE) | Disabled (`false`) | No-Intro / TOSEC DATs |
-| **7** | **Aftermarket & Homebrew** | Modern homebrew games, indie cartridges, and aftermarket releases | Disabled (`false`) | Hash-gated against HTGDB / SMDB / No-Intro |
-| **8** | **Hacks & Translations** | Fan translation patches, quality-of-life ROM hacks, and community overhauls | Disabled (`false`) | Hash-gated against HTGDB / SMDB databases |
+| **1** | `1` | **US** | Commercial retail releases for North America (NTSC-U), `(World)` sets, and US-inclusive multi-region titles | HTGDB/SMDB first, falling back to No-Intro / Redump / NSWDB |
+| **2** | `2` | **EUR** | Commercial retail releases for European / PAL territories | HTGDB/SMDB first, falling back to No-Intro / Redump / NSWDB |
+| **3** | `3` | **JPN** | Commercial retail releases for Japan (NTSC-J) | HTGDB/SMDB first, falling back to No-Intro / Redump / NSWDB |
+| **4** | `4` | **Other Regions** | Exclusive non-US/EUR/JPN territories (`Australia`, `Brazil`, `Canada`, `Korea`, `China`, `Taiwan`, `Asia`, etc.) and strict fallback when no verification DB specifies a region | HTGDB/SMDB / No-Intro / Redump / NSWDB / TOSEC |
+| **5** | `8` | **Unlicensed** | Era-authentic unlicensed releases (`(Unl)`, `(Pirate)`, Tengen, Camerica, Wisdom Tree, Color Dreams, Sachen, AVE) | HTGDB/SMDB / No-Intro / TOSEC |
+| **6** | `5` | **Aftermarket & Homebrew** | Modern homebrew games, indie cartridges, and aftermarket releases (preserving distinct `Aftermarket` / `Homebrew` badges) | Hash-gated against HTGDB/SMDB / No-Intro / TOSEC |
+| **7** | `9` | **Translations** | Fan translation patches and community localization builds | Hash-gated against HTGDB/SMDB / TOSEC |
+| **8** | `6` | **ROM Hacks** | Quality-of-life ROM hacks and community overhauls | Hash-gated against HTGDB/SMDB / TOSEC |
+| **9** | `7` | **Utilities** | Test, aging, diagnostic, sound-test, and calibration cartridges/discs | HTGDB/SMDB / No-Intro / Redump / TOSEC |
+| **10** | `11` | **Magazines & Books** | Electronic periodicals, comics, and reference titles (grouped under one primary title with individual releases folded as **`Issue ...`** versions) | HTGDB/SMDB / Redump / TOSEC |
 
-*(Note: Pre-release **Prototypes, Betas, and Demos** are grouped as versions of their parent game rather than a separate region section, and are never considered for 1G1R).*
+*(Notes: Regions are assigned strictly from authoritative DAT/DB metadata — **zero heuristic guessing** — with HTGDB/SMDB taking precedence and cross-DB fallback to the next verification database when needed, defaulting unregionalized entries strictly to **Other Regions**. Pre-release **Betas, Prototypes, Demos, Samples, and Revisions** are folded as versions under their parent retail game inside its geographic region and are never considered for 1G1R).*
 
 ---
 

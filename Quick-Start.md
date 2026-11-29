@@ -1,8 +1,8 @@
 # Quick Start Tutorial
 
 > [!WARNING]
-> **Beta Software (`v1.0.0-beta.1`) — Do Not Use on an Established Library**  
-> Do **not** trust beta builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
+> **Release Candidate (`v1.0.0-rc.4.5`) — Do Not Use on an Established Library**  
+> Controllarr is currently in **Release Candidate (`v1.0.0-rc.4.5`)**. Do **not** trust pre-release builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
 
 This guide takes you through setting up Controllarr, adding your first game console, scanning your existing collection, and downloading or playing a title.
 
