@@ -34,18 +34,30 @@ Controllarr lets you choose the exact curation model you want globally (in **Set
 
 ---
 
-## 3. The 8-Region Model & Custom Drag-and-Drop Ordering
+## 3. The HTGDB 10-Region Model, Strict DAT/DB Assignment & Drag-and-Drop Ordering
 
-Controllarr partitions platform catalogs into eight distinct regional and content sections (starting collapsed when opening a platform view):
+Controllarr partitions platform catalogs following the **Hardware Target Game Database (HTGDB)** 10-region sorting structure (plus **BIOS**):
 
-1. **BIOS** — System firmwares, boot ROMs & verification matrix (strictly isolated to the specific console, add-on, or handheld)
-2. **USA (NTSC-U)** — North America retail releases
-3. **Japan (NTSC-J)** — Japan retail releases (automatically resolves regional console names such as *Famicom*, *Super Famicom*, *Mega Drive*, and *PC Engine*)
-4. **Europe (PAL)** — Europe retail releases
-5. **World** — Worldwide & multi-region retail releases
-6. **Unlicensed** — Commercial and historical unlicensed releases (`(Unl)`, Tengen, Camerica, Wisdom Tree, Color Dreams, Sachen)
-7. **ROM Hacks & Translations** — Community ROM hacks and fan translations (Hash-gated)
-8. **Homebrew & Aftermarket** — Modern homebrew and indie aftermarket cartridges/discs (Hash-gated)
+1. **BIOS** (`0`) — System firmwares, boot ROMs & verification matrix (strictly isolated to the specific console, add-on, or handheld)
+2. **US** (`1`) — North America retail releases, `(World)` sets, and US-inclusive multi-region titles
+3. **EUR** (`2`) — Europe retail releases
+4. **JPN** (`3`) — Japan retail releases (automatically resolves regional console names such as *Famicom*, *Super Famicom*, *Mega Drive*, and *PC Engine*)
+5. **Other Regions** (`4`) — Exclusive non-US/EUR/JPN territories (e.g., `Australia`, `Brazil`, `Canada`, `Korea`, `China`, `Taiwan`, `Asia`) and strict fallback for unregionalized/unverified titles
+6. **Unlicensed** (`8`) — Commercial and historical unlicensed releases (`(Unl)`, Tengen, Camerica, Wisdom Tree, Color Dreams, Sachen)
+7. **Aftermarket & Homebrew** (`5`) — Unified region for modern homebrew and aftermarket physical/digital releases (preserving distinct `Aftermarket` and `Homebrew` version badges)
+8. **Translations** (`9`) — Fan-translated ROMs and community localization builds (Hash-gated)
+9. **ROM Hacks** (`6`) — Community ROM hacks and gameplay modifications (Hash-gated)
+10. **Utilities** (`7`) — Test, aging, diagnostic, sound-test, and calibration cartridges/discs
+11. **Magazines & Books** (`11`) — Electronic periodicals, comics, and reference titles, grouping monthly/numbered releases under one primary title with individual releases folded as **`Issue ...`** versions
+
+### Strict DAT/DB-Only Region Assignment & Cross-DB Fallback
+Controllarr assigns regions strictly from authoritative DAT/DB metadata — **zero heuristic guessing** from language tags (`(Ja)`, `(En,Fr,De)`), unparenthesized title substrings, or GameTDB `gameId` characters:
+* **HTGDB / SMDB Priority**: When a verified ROM matches a SmokeMonster HTGDB/SMDB manifest entry, Controllarr honors its authoritative folder/category region classification first.
+* **Cross-DB Fallback**: If HTGDB does not cover a platform or lacks an explicit region for a hash (e.g., Nintendo Switch), Controllarr automatically falls back via cross-DB hash matching to the next verification database's explicit region metadata (`DatEntry.Region`, Logiqx XML `<region>` / `<release region>`, ClrMamePro `region`, or parenthesized DAT region tags in No-Intro, Redump, NSWDB, or TOSEC).
+* **Strict Default**: If no verification database provides an explicit region, entries default strictly to **Other Regions** rather than guessing `US` or fabricating `(World)`.
+
+### Beta, Prototype & Revision Pairing
+Pre-release builds (**Betas**, **Prototypes (`Proto`)**, **Demos**, **Samples**, and **Revisions**) are paired directly with their parent retail ROM inside its geographic region as versions rather than being placed into a separate pre-release region.
 
 ### Customizing Region Order
 In **Settings → Collection Settings → Platform Region & Section Ordering (Drag & Drop)**, you can drag and drop these sections into any order. Your custom order controls both:
@@ -83,8 +95,8 @@ In **Settings → Media Management**, Controllarr provides a single unified **Li
 | `{Platform Short}` | Platform | `NES` |
 | `{Manufacturer}` | Platform | `Nintendo` |
 | `{Platform Year}` | Platform | `1985` |
-| `{Region}` | Region | `USA`, `Europe`, `Japan`, `World` |
-| `{Region Code}` | Region | `US`, `EU`, `JP`, `WORLD` |
+| `{Region}` | Region | `US`, `EUR`, `JPN`, `Other Regions` |
+| `{Region Code}` | Region | `US`, `EUR`, `JPN`, `OTHER` |
 | `{Game Title}` | Game & ROM | `The Legend of Zelda (USA) (Rev 1)` |
 | `{Game CleanTitle}` | Game & ROM | `The Legend of Zelda` |
 | `{Release Year}` | Game & ROM | `1986` |

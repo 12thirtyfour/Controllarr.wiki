@@ -1,8 +1,8 @@
 # Welcome to the Controllarr Wiki
 
 > [!WARNING]
-> **Beta Software (`v1.0.0-beta.1`) — Do Not Use on an Established Library**  
-> Controllarr is currently in **Beta**. Do **not** trust beta builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
+> **Release Candidate (`v1.0.0-rc.4.5`) — Do Not Use on an Established Library**  
+> Controllarr is currently in **Release Candidate (`v1.0.0-rc.4.5`)**. Do **not** trust pre-release builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
 
 Welcome to the official documentation and user guide for **Controllarr**, the automated console ROM and game library manager for retro and modern systems.
 
@@ -18,7 +18,7 @@ Controllarr brings the familiar, automated architecture of media managers into t
 
 ### Library Organization & Curation
 * **[1G1R & Curation Modes](1G1R-and-Curation-Modes)** — Detailed guide to **Settings → Collection Settings**, the `/platforms` UI routes, Add/Import Platform curation options, **1G1R** vs. **Completionist** library views, and revision preferences.
-* **[Supported Platforms & Regional Model](Supported-Platforms)** — Comprehensive list of supported home consoles, add-ons, handhelds, short codes, and the 8-Region Model structure (USA, Europe, Japan, World, Other Regions, Unlicensed, Aftermarket & Homebrew, Hacks & Translations).
+* **[Supported Platforms & Regional Model](Supported-Platforms)** — Comprehensive list of supported home consoles, add-ons, handhelds, short codes, and the HTGDB 10-Region Model (`US`, `EUR`, `JPN`, `Other Regions`, `Unlicensed`, `Aftermarket & Homebrew`, `Translations`, `ROM Hacks`, `Utilities`, `Magazines & Books`).
 * **[Core Concepts & Curation](Core-Concepts)** — Understanding flexible collection curation (1G1R & Completionist), drag-and-drop region ordering, revision preferences, and the unified `{Platform}/{Region}/{Game Title}` naming format.
 * **[Ingestion & Hash Verification](Ingestion-and-Hash-Verification)** — How Controllarr scans, verifies, and unpacks ROMs using No-Intro, Redump, and TOSEC DAT checksums (CRC32, MD5, SHA-1).
 * **[BIOS Files](Platform-BIOS-Matrix)** — Inspecting, hashing, and auto-downloading required system BIOSes and firmwares under **Library → BIOS Files** with strict per-console and per-add-on isolation.

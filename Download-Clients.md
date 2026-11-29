@@ -45,5 +45,6 @@ Controllarr monitors active downloads continuously (and triggers immediate refre
 2. **Automated Ingestion & Moving**: As soon as a download finishes:
    * Controllarr detects the completed ROM, archive, or disc image.
    * Moves or copies the verified ROM into your configured `{Platform Title}/{Region}/{Game Title}` library path (or applies platform-aware compression if **Enable Compression** is checked on the platform).
+   * **Pipelined Concurrent Imports (`MaxConcurrentImports`)**: Configurable under **Settings → Download Clients** (default `2`, range `1–8`). Independent pending imports extract and hash-verify in parallel while heavy multi-threaded `chdman`/`dolphin-tool` disc compression is serialized so the next game prepares while the current disc compresses.
    * Synchronizes any configured **Virtual Libraries** if automatic sync on refresh is enabled.
 3. **Activity → History**: Logs every `Grabbed`, `DownloadFolderImported` (downloaded and moved), `RomFileDeleted`, and `DownloadFailed` action across HTTPS, Usenet, and BitTorrent clients alike.

@@ -1,8 +1,8 @@
 # Installation Guide
 
 > [!WARNING]
-> **Beta Software (`v1.0.0-beta.2`) — Do Not Use on an Established Library**  
-> Do **not** trust beta builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
+> **Release Candidate (`v1.0.0-rc.4.5`) — Do Not Use on an Established Library**  
+> Controllarr is currently in **Release Candidate (`v1.0.0-rc.4.5`)**. Do **not** trust pre-release builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
 
 Controllarr is distributed as a self-contained cross-platform application powered by the .NET 10 runtime and a modern React/Vite single-page application.
 
@@ -31,12 +31,6 @@ Create a `docker-compose.yml` file (or use the one in the repository root):
 services:
   controllarr:
     image: ghcr.io/12thirtyfour/controllarr:latest
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        BRANCH: main
-        VERSION: 1.0.0-beta.1
     container_name: controllarr
     environment:
       - PUID=1000
@@ -54,7 +48,7 @@ services:
 
 Start the container:
 ```bash
-docker compose up -d --build
+docker compose up -d
 ```
 
 ### Option B: Multi-Architecture Build (`docker buildx`)
@@ -66,20 +60,27 @@ docker buildx build \
   -t ghcr.io/12thirtyfour/controllarr:latest .
 ```
 
-### Option C: TrueNAS SCALE (Custom App YAML with iX Volume)
-On TrueNAS SCALE (24.10+ Electric Eel or newer), you can deploy Controllarr as a **Custom App** via YAML with the primary `/config` data directory stored in a TrueNAS-managed **iX Volume**, while mapping your ZFS datasets for `/roms` and `/downloads`:
+### Option C: TrueNAS SCALE (Community App Compliant YAML with iX Volume)
+On TrueNAS SCALE (24.10+ Electric Eel or newer), you can deploy Controllarr as a **Custom App** via YAML with full non-root security hardening. The Controllarr container image pre-creates UID/GID `568:568` (`controllarr`) and pre-owns `/config`, `/roms`, and `/downloads`, so direct non-root deployments start immediately without requiring root or `gosu`:
 
 ```yaml
 services:
   controllarr:
     image: ghcr.io/12thirtyfour/controllarr:latest
     container_name: controllarr
+    user: "568:568"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
     restart: unless-stopped
     environment:
-      - PUID=568
-      - PGID=568
-      - UMASK=002
       - TZ=UTC
+      - UMASK=002
+      - CONTROLLARR__SERVER__PORT=7050
     ports:
       - "7050:7050"
     volumes:
@@ -94,22 +95,23 @@ volumes:
 ```
 
 **TrueNAS Deployment Notes:**
-* **iX Volume**: Defining `controllarr_config` under top-level `volumes:` instructs TrueNAS SCALE to automatically provision and manage it as an **iX Volume** inside your `ix-apps` dataset.
-* **`PUID` / `PGID`**: `568` is TrueNAS SCALE's built-in `apps` user/group. Adjust these if your `roms` or `downloads` datasets use different ACL/ownership permissions.
-* **Image Tag**: Uses `:latest` so TrueNAS automatically pulls the newest published release on update (or pin a specific tag like `1.0.0-beta.2.1` if preferred).
-* **Dataset Paths**: Replace `/mnt/YOUR_POOL/roms` and `/mnt/YOUR_POOL/downloads` with your actual TrueNAS ZFS dataset paths before deploying.
+* **Non-Root Security Hardening**: Running directly as `user: "568:568"` with `cap_drop: [ALL]`, `no-new-privileges:true`, `read_only: true`, and `tmpfs: [/tmp]` complies with TrueNAS Community App security guidelines and skips root privilege-drop (`gosu`) overhead at startup. If you instead run the container as root with a custom `PUID`/`PGID` (e.g., `1000:1000`), keep `CAP_SETUID`/`CAP_SETGID` available so `gosu` can drop privileges cleanly.
+* **iX Volume & Declared Volumes**: Defining `controllarr_config` under top-level `volumes:` instructs TrueNAS SCALE to automatically provision and manage it as an **iX Volume** inside your `ix-apps` dataset. Only `/config` is declared as a `VOLUME` in the image to avoid orphaned anonymous volumes for custom mounts.
+* **`CONTROLLARR__SERVER__PORT`**: Overrides the internal listening port if needed (default `7050`); the container `HEALTHCHECK` automatically honors this variable.
+* **Dataset Paths**: Replace `/mnt/YOUR_POOL/roms` and `/mnt/YOUR_POOL/downloads` with your actual TrueNAS ZFS dataset paths before deploying (ensure UID/GID `568` has read/write access on those datasets).
 * **Web UI**: Once deployed, access Controllarr at `http://<TRUENAS_IP>:7050`.
 
 ### Container Environment Variables & Volumes
 | Variable / Volume | Default | Description |
 |---|---|---|
-| `PUID` | `1000` | User ID under which `/app/bin/Controllarr` runs inside the container |
-| `PGID` | `1000` | Group ID under which `/app/bin/Controllarr` runs inside the container |
-| `UMASK` | `002` | File creation umask for imported ROMs, media assets, and `gamelist.xml` |
+| `PUID` / `USER_ID` | `568` (`1000` in standard compose) | User ID under which `/app/bin/Controllarr` runs inside the container (when started as root for `gosu` step-down; ignored if `user:` is already non-root) |
+| `PGID` / `GROUP_ID` | `568` (`1000` in standard compose) | Group ID under which `/app/bin/Controllarr` runs inside the container |
+| `UMASK` / `UMASK_SET` | `002` | File creation umask for imported ROMs, media assets, and `gamelist.xml` |
+| `CONTROLLARR__SERVER__PORT` | `7050` | HTTP server listening port (also respected by Docker `HEALTHCHECK`) |
 | `TZ` | `UTC` | Container timezone (e.g., `America/Chicago`, `Europe/London`) |
-| `/config` | Volume | Persistent AppData directory (`controllarr.db`, `config.xml`, `logs/`, `MediaCover/`) |
-| `/roms` | Volume | Root folder for curated console platform libraries |
-| `/downloads` | Volume | Staging folder shared with Usenet/BitTorrent download clients |
+| `/config` | `VOLUME` | Persistent AppData directory (`controllarr.db`, `config.xml`, `logs/`, `MediaCover/`) |
+| `/roms` | Mount | Root folder for curated console platform libraries |
+| `/downloads` | Mount | Staging folder shared with Usenet/BitTorrent download clients |
 
 ---
 
