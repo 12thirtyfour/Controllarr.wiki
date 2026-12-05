@@ -64,6 +64,46 @@ This guide covers common questions, performance optimizations, and solutions to 
 
 ---
 
+### Why can't Controllarr see my files on a remote server?
+**Cause**: When running Controllarr as a **Windows Service**, Windows does not automatically map user-session mapped network drives (such as `Z:\` or `Y:\`) into the `LocalSystem` or service account session.  
+**Solution**:
+* Always use **UNC paths** (`\\server\share\roms`) instead of mapped drive letters.
+* Alternatively, run Controllarr via the tray/console executable (`Controllarr.exe`) under your interactive user account, or grant the service account explicit read/write access to the SMB share.
+
+---
+
+### Forced Authentication
+**Cause**: Controllarr requires an authentication method (`Forms`, `Basic`, or `External / OIDC`) to be configured to prevent accidental unauthenticated exposure on public networks or reverse proxies.  
+**Solution**:
+* Complete the **Authentication Required** setup dialog on first launch, or configure **Authentication Method** and **Authentication Required** under **Settings → General → Security**.
+* If Controllarr is only accessed on your trusted LAN and you want local browsers to bypass login, set **Authentication Required** to **Disabled for Local Addresses**.
+
+---
+
+### How does Controllarr find games?
+Controllarr uses two complementary mechanisms:
+1. **RSS Sync (Periodic)**: Periodically polls the latest uploads from your RSS-enabled indexers (every `RssSyncInterval` minutes) and matches releases against monitored missing games or collection upgrades.
+2. **Active Search (Manual / Scheduled)**: Queries indexers directly for a specific game, region/category, or full platform collection pack when you click **Search** or trigger a missing-game search.
+
+---
+
+### Database disk image is malformed
+**Cause**: The SQLite database (`controllarr.db`) suffered corruption due to an abrupt power loss, disk full condition, or running SQLite over an unreliable SMB/NFS mount.  
+**Solution**:
+1. Stop Controllarr.
+2. Restore the most recent automatic backup from `{AppData}/Backups/scheduled/` or run `sqlite3 controllarr.db ".recover"` to dump and rebuild the database.
+3. Move `AppData` to local SSD/NVMe storage (or switch to PostgreSQL) to prevent future corruption.
+
+---
+
+### Controllarr on macOS stopped working
+**Cause**: On macOS, SQLite database corruption or App Translocation / quarantine attributes after a manual update can prevent Controllarr from opening its database or binary.  
+**Solution**:
+1. If you see a corrupt database error, restore the latest backup from `~/.config/Controllarr/Backups/scheduled/`.
+2. If macOS blocks execution, clear the quarantine attribute: `xattr -dr com.apple.quarantine /Applications/Controllarr.app` (or your Controllarr binary folder).
+
+---
+
 ## 2. Where to Find Application Logs
 
 Controllarr records detailed application logs in two formats:

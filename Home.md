@@ -31,8 +31,11 @@ Controllarr brings the familiar, automated architecture of media managers into t
 ### Acquisition & Automation
 * **[Acquisition & Indexers](Acquisition-and-Indexers)** — Setting up the 3-way acquisition engine: Internet Archive (HTTP/S3), Usenet (Newznab 1000/8000), and BitTorrent (Torznab).
 * **[Download Clients](Download-Clients)** — Configuring Usenet (SABnzbd, NZBGet), Torrent (qBittorrent, Transmission, Deluge), and built-in HTTPS download clients.
+* **[Supported Providers](Supported-Providers)** — Complete list of supported indexers, download clients, metadata scrapers, and notification connections.
 
 ### Developers & Advanced Users
+* **[Settings Reference](Settings)** — Host, Security, Updates, Remote Path Mappings, Custom Formats, and Metadata & Verification configuration.
+* **[System Health Checks](System-Health-Checks)** — Explanations and resolutions for every warning and error under **System → Status**.
 * **[REST API Reference](API-Reference)** — OpenAPI documentation for `/api/v3` and `/api/v5` endpoints, authentication, and webhooks.
 * **[Troubleshooting & FAQ](Troubleshooting-and-FAQ)** — Resolving common errors, log analysis, database tuning, and performance optimizations.
 

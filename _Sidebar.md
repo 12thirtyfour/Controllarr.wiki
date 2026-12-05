@@ -20,7 +20,10 @@
 * **Acquisition & Automation**
   * [Acquisition & Indexers](Acquisition-and-Indexers)
   * [Download Clients](Download-Clients)
+  * [Supported Providers](Supported-Providers)
 
 * **Technical Reference**
+  * [Settings Reference](Settings)
+  * [System Health Checks](System-Health-Checks)
   * [REST API Reference](API-Reference)
   * [Troubleshooting & FAQ](Troubleshooting-and-FAQ)

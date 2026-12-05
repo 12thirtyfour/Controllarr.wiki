@@ -1,0 +1,68 @@
+# Settings Reference
+
+This page documents Controllarr's core configuration sections under **Settings** in the web UI.
+
+---
+
+## Host
+
+Configure how Controllarr binds to your network and handles reverse proxies:
+
+* **Bind Address**: Use `*` to listen on all interfaces or `127.0.0.1` to restrict access to localhost (recommended when behind a reverse proxy).
+* **Port Number**: Default is **`7050`**. Changing the port requires restarting Controllarr.
+* **URL Base**: Set a path prefix (e.g. `/controllarr`) if hosting behind a subfolder reverse proxy.
+* **Allowed Hosts**: Comma-separated list of allowed `Host` header values when accessing Controllarr through a reverse proxy or custom domain. Use `*` only on trusted local networks.
+
+---
+
+## Security
+
+Configure authentication, HTTPS, and network trust policies:
+
+* **Authentication Method**: Choose between **Forms (Login Page)**, **Basic (Browser Popup)**, or **External (OIDC / Reverse Proxy)**. Authentication is required when Controllarr is exposed outside private local networks.
+* **Authentication Required**: Controls whether local LAN addresses (`Disabled for Local Addresses`) bypass login or whether authentication is enforced for all requests (`Enabled`).
+* **API Key**: Used by external scripts, downloaders, and `/api/v5` or `/api/v3` requests via the `X-Api-Key` header.
+* **Certificate Validation**: Controls TLS validation for outbound indexer and download client connections (`Enabled`, `Disabled for Local Addresses`, or `Disabled`).
+* **Trusted Networks**: Comma-separated CIDR ranges (e.g. `192.168.1.0/24`) allowed to pass `X-Forwarded-For` headers when behind a reverse proxy.
+
+---
+
+## Updates
+
+Controllarr includes a built-in updater backed by official GitHub Releases:
+
+* **Branch**:
+  * `main`: Stable production releases (`v1.0.0+`).
+  * `develop`: Pre-release/staging branch for testing fixes from source.
+* **Automatic**: Automatically downloads and applies updates when a new release is published (disabled inside Docker containers, where image updates should be pulled instead).
+* **Mechanism**: Built-in updater, Docker, or external package script.
+
+---
+
+## Remote Path Mappings
+
+If your download client runs in a different container, VM, or machine than Controllarr and reports a different filesystem path for completed downloads:
+
+* **Host**: Must match the exact host string configured in your Download Client settings.
+* **Remote Path**: The path prefix reported by the download client (e.g. `/data/downloads/`).
+* **Local Path**: The corresponding path as seen by Controllarr (e.g. `/downloads/`).
+
+---
+
+## Custom Formats
+
+Custom Formats allow fine-grained release scoring and filtering on top of your Quality and Region profiles:
+
+* **Release Title**: Regular expression matched against the release title or filename.
+* **Release Group**: Regular expression matched against the parsed release group tag.
+* **Conditions**: Combine multiple specifications (`Required` / `Negate`) and assign positive or negative scores per Quality Profile.
+
+---
+
+## Metadata and Verification
+
+Under **Settings → Metadata & Verification**, configure:
+
+* **Metadata Scrapers**: IGDB, ScreenScraper, TheGamesDB, and Libretro/LaunchBox with priority ordering, live rate-limit/quota counters, and a **Test Connection** button.
+* **DAT Verification Catalogs**: Automated daily sync (`No-Intro`, `Redump`, `TOSEC`, `HTGDB / SMDB`, `GameTDB`) and an interactive **Platform × Database × Checksum Matrix** with a searchable `DatEntries` checksum inspector.
+* **Gamelist Export**: Automatic `gamelist.xml` generation for EmulationStation / ES-DE / Batocera.
