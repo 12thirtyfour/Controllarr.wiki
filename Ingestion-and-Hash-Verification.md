@@ -121,3 +121,10 @@ Controllarr includes a native, zero-dependency patching engine (`RomPatchingServ
 * **Non-Destructive Retail Base ROM Resolution**:
   * When a patch is ingested (either automatically during download/folder import via DownloadedEpisodesImportService or manually via the dedicated **Library → ROM Patcher** page (/rom-patcher) / POST /api/v3/gamemetadata/patches/apply), Controllarr locates the matching clean retail 1G1R base ROM in the platform library (matching .bps sourceCrc32 first, then normalized title stem).
   * The original retail ROM file is **never modified**. Instead, Controllarr writes the newly patched ROM copy into `<Platform Path>/ROM Hacks/<Title>.<ext>`, cross-references the resulting `CRC32`, `MD5`, `SHA-1`, and `SHA-256` hashes against `IDatCacheService` (e.g., SmokeMonster SMDB / TOSEC hacks & translations catalogs), and registers the game under the platform's **ROM Hacks (`Season 6`)** section.
+
+---
+
+## 10. Automatic Corrupt Archive Recovery & Library Triage
+
+* **Automatic Corrupt Archive Recovery**: During disk scans (`UnmanagedDiskScanner` + `DiskScanService`), archives with unreadable or truncated payloads (such as corrupt `.zip` headers or central directories) are flagged without caching broken hashes. Controllarr safely deletes the corrupt archive inside the platform folder, evicts stale hash cache entries, and automatically queues a `GameSearchCommand` to download a replacement for any matching monitored missing game.
+* **Library Triage Drawer**: Open **Library Triage** from any Platform Details page to inspect unmapped files inside the platform folder, categorized as **Misfiled** (cross-platform DAT hash match), **Duplicate**, **Corrupt**, or **Unverified**, with bulk and per-file **Move to Platform**, **Delete**, and **Ignore** actions.

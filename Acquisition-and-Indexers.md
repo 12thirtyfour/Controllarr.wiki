@@ -36,6 +36,12 @@ Controllarr includes both an **Internet Archive Indexer** (`InternetArchiveIndex
    * **Download Path**: Specify the destination folder for downloaded ROM files (defaults to `AppData/downloads`).
    * *Note*: Connection URLs, S3 credentials, and primary archive URLs are automatically sourced from your configured Internet Archive Indexer, eliminating duplicate configuration.
 
+### Search, Ranking & Resilience Behavior
+* **Primary Archive Priority Order**: Listed `PrimaryArchiveUrls` are checked first and ranked in strict list order (`#1` > `#2` > ... > global search). Tier 0 combines primary archive manifests, primary collection searches, and platform-scoped global searches so rejected Primary Archive hits never block valid global retail results.
+* **Direct File Resolution**: Single-game `advancedsearch.php` hits inspect `/metadata/{id}/files` and resolve to direct `/download/{id}/{file}` URLs instead of `/compress/{id}`.
+* **Pre-Download DAT Hash Boost**: Uncompressed, non-collection manifest files whose `crc32`, `sha1`, or `md5` matches `DatCacheService` receive a ranking boost (compressed `.zip`/`.7z`/`.rar` outer hashes and collection packages are excluded, and unmatched entries are never rejected pre-download).
+* **Popularity Sorting & Retry Resilience**: Global `advancedsearch.php` queries sort by `downloads desc`, and the Internet Archive download client automatically retries transient HTTP `429`, `502`, `503`, and `504` responses up to 3 times honoring `Retry-After` headers or exponential backoff.
+
 ### Live Activity Queue & History Tracking
 * Active and queued downloads appear in **Activity** → **Queue** with a protocol badge (`https`, `usenet`, `torrent`), a dedicated **Speed** column before **Progress** and **Time Left**, and live importing stage indicators (`Extracting`, `Verifying`, `Compressing`, `Moving`, `Copying`).
 * Multi-game collection `.zip` archives are automatically extracted on import, and each individual ROM is cryptographically verified against the catalog before being moved/renamed into your library.
@@ -108,10 +114,13 @@ In addition to searching for individual missing games, Controllarr provides a de
 Controllarr connects to any Torznab indexer, including self-hosted aggregators like **Prowlarr** and **Jackett**.
 
 ### Setup
-1. In Controllarr, go to **Settings** → **Indexers** → **Torznab**.
-2. Enter the **URL** and **API Key** provided by your Torznab indexer or Prowlarr.
-3. Configure **Minimum Seeders** (defaults to 1) to prevent grabbing stalled or dead torrents.
-4. **Reject Blocklisted Hashes**: Automatically blocks known bad torrent info-hashes.
+1. **Automatic Sync (Recommended)**: Go to **Settings** → **Indexers** and click **Prowlarr Sync** in the toolbar:
+   * Enter your **Prowlarr URL** (e.g. `http://localhost:9696`) and **Prowlarr API Key**.
+   * Choose whether to sync **Usenet Indexers (Newznab)**, **Torrent Indexers (Torznab)**, filter to **Only Console/Game Category Indexers**, and **Remove Stale Prowlarr Indexers**.
+   * Click **Test & Load Indexers** to preview discovered Prowlarr indexers and their console categories (`1000`–`1180`), then click **Sync Indexers**. Controllarr creates or updates each indexer in place with `FilterNonGameCategories = true`.
+2. **Manual Preset**: Alternatively, go to **Settings** → **Indexers** → **+** and select **Prowlarr (Usenet)** (`Newznab`) or **Prowlarr (Torrent)** (`Torznab`), or add any Torznab URL directly:
+   * Configure **Minimum Seeders** (defaults to 1) to prevent grabbing stalled or dead torrents.
+   * **Reject Blocklisted Hashes**: Automatically blocks known bad torrent info-hashes.
 
 ---
 

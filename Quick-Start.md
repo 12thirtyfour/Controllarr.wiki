@@ -8,18 +8,27 @@ This guide takes you through setting up Controllarr, adding your first game cons
 
 ---
 
-## Step 1: Access the Dashboard
+## Step 1: First-Run Setup Wizard
 
 1. Start Controllarr.
 2. In your web browser, open:
    ```text
    http://localhost:7050
    ```
-3. You will be greeted by the Controllarr main dashboard.
+3. On first start (when authentication is not yet configured), Controllarr automatically launches the **6-Step Setup Wizard**:
+   1. **Security & Access**: Configure your login method (`Forms`, `Basic`, `External`, or `OIDC`), username/password, and allowed hosts.
+   2. **Base Library Path**: Choose the root folder where your console ROMs live (e.g., `/roms` or `D:\Games\ROMs`).
+   3. **Internet Archive Keys** *(Optional)*: Link your free Internet Archive S3 keys from `https://archive.org/account/s3.php` for higher reliability and access to login-gated items (anonymous mode works out of the box).
+   4. **Preferred Archives** *(Optional)*: Add curated Internet Archive collection/item URLs in priority order, or skip to search Internet Archive broadly.
+   5. **Metadata Scrapers** *(Optional)*: Add optional credentials for **ScreenScraper**, **IGDB**, or **TheGamesDB** (built-in No-Intro/Libretro and LaunchBox metadata work automatically).
+   6. **Summary**: Review your configuration and click **Finish & Add Your First Platform**.
+
+> [!TIP]
+> You can re-launch the Setup Wizard anytime from **Settings** → **General** → **Setup Wizard**.
 
 ---
 
-## Step 2: Configure a Root Folder
+## Step 2: Configure Additional Root Folders (Optional)
 
 Controllarr organizes game files into structured directory hierarchies according to console manufacturers:
 
@@ -63,10 +72,10 @@ If you already have game files or disc images on your hard drive:
 Controllarr can automatically acquire missing titles from three distinct sources:
 
 1. Navigate to **Settings** → **Indexers**.
-2. Click **+** to add an indexer:
+2. Click **Prowlarr Sync** in the toolbar to import your Usenet (`Newznab`) and Torrent (`Torznab`) indexers from Prowlarr with console game categories (`1000`–`1180`) enabled automatically, **or** click **+** to add an indexer manually:
    * **Internet Archive**: Enter your public archive endpoints or S3 keys for instant direct HTTP downloads. Pre-configured with automatic connection testing and secure download extension filters.
-   * **Usenet (Newznab)**: Select a preset (e.g. NZBgeek, DrunkenSlug, DOGnzb) to auto-populate the provider name. Controllarr routes searches via general queries (`t=search`) directly targeting **`1000` (Console)** and **`8000` (Other)** categories without TV season or episode filtering.
-   * **Torznab**: Add your torrent indexer with minimum seed criteria.
+   * **Usenet (Newznab)**: Select a preset (e.g. Prowlarr (Usenet), NZBgeek, DrunkenSlug, DOGnzb) to auto-populate the provider name. Controllarr routes searches via general queries (`t=search`) directly targeting **`1000` (Console)** and **`8000` (Other)** categories without TV season or episode filtering.
+   * **Torznab**: Add your torrent indexer or **Prowlarr (Torrent)** preset with minimum seed criteria.
 3. Configure your download client in **Settings** → **Download Clients** (Internet Archive HTTP client, SABnzbd, NZBGet, qBittorrent, Transmission, etc.). Download categories default to **`ROMs`**.
 
 ---

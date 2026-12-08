@@ -2,6 +2,9 @@
 
 This page documents Controllarr's core configuration sections under **Settings** in the web UI.
 
+> [!TIP]
+> Click **Setup Wizard** in the **Settings → General** toolbar anytime to re-run the guided 6-step setup flow (Security & Access, Base Library Path, Internet Archive Keys, Preferred Archives, and Optional Metadata Scrapers).
+
 ---
 
 ## Host
@@ -66,3 +69,9 @@ Under **Settings → Metadata & Verification**, configure:
 * **Metadata Scrapers**: IGDB, ScreenScraper, TheGamesDB, and Libretro/LaunchBox with priority ordering, live rate-limit/quota counters, and a **Test Connection** button.
 * **DAT Verification Catalogs**: Automated daily sync (`No-Intro`, `Redump`, `TOSEC`, `HTGDB / SMDB`, `GameTDB`) and an interactive **Platform × Database × Checksum Matrix** with a searchable `DatEntries` checksum inspector.
 * **Gamelist Export**: Automatic `gamelist.xml` generation for EmulationStation / ES-DE / Batocera.
+
+---
+
+## Indexers & Prowlarr Sync
+
+Under **Settings → Indexers**, click **Prowlarr Sync** in the toolbar to connect Controllarr directly to your Prowlarr instance, preview Usenet and Torrent indexers, and sync them automatically with console categories (`1000`–`1180`) and non-game category filtering enabled. Manual **Prowlarr (Usenet)** and **Prowlarr (Torrent)** presets are also available when clicking **+**.
