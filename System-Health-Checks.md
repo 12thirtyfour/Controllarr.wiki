@@ -127,7 +127,7 @@ An Import List references a root folder that no longer exists.
 An enabled Connection/Notification target failed repeatedly. Test the connection under **Settings → Connect**.
 
 ### Library Integrity Issues (Bit-Rot / Missing Files)
-The weekly **Library Integrity Check** (`LibraryIntegrityCheckCommand`, also runnable on-demand from **System → Tasks**) re-hashes ROM files on disk against their stored `ReleaseHash` and runs `chdman verify` on `.chd` disc containers. If a file is missing or its checksum/container verification fails, inspect the reported file paths in **System → Status** or **Library Triage**.
+The monthly **Library Integrity Check** (`LibraryIntegrityCheckCommand`, also runnable on-demand from **System → Tasks**) re-hashes ROM files on disk against their stored `ReleaseHash` and runs `chdman verify` on `.chd` disc containers. If a file is missing or its checksum/container verification fails, inspect the reported file paths in **System → Status** or **Library Triage**.
 
 ---
 
