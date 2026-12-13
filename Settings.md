@@ -52,13 +52,14 @@ If your download client runs in a different container, VM, or machine than Contr
 
 ---
 
-## Custom Formats
+## Collection Settings & Community Patch Sources
 
-Custom Formats allow fine-grained release scoring and filtering on top of your Quality and Region profiles:
+Under **Settings → Collection Settings**, configure:
 
-* **Release Title**: Regular expression matched against the release title or filename.
-* **Release Group**: Regular expression matched against the parsed release group tag.
-* **Conditions**: Combine multiple specifications (`Required` / `Negate`) and assign positive or negative scores per Quality Profile.
+* **Default Collection Strategy**: Choose between **1G1R** (Per Game or Per Region) and **Completionist**, along with default revision preference (`Newest`, `Original Retail`, or `Pinned`).
+* **Unofficial Content Defaults**: Toggle default tracking for Unlicensed games, ROM Hacks, Fan Translations, and Aftermarket & Homebrew.
+* **Automatically Download Required BIOS Files**: Optionally auto-fetch required BIOS/firmware files when adding a platform.
+* **GitHub Personal Access Token (Optional)**: Optional token (no scopes required for public repos) to raise GitHub API rate limits when searching for ROM hacks and homebrew.
 
 ---
 
@@ -67,7 +68,8 @@ Custom Formats allow fine-grained release scoring and filtering on top of your Q
 Under **Settings → Metadata & Verification**, configure:
 
 * **Metadata Scrapers**: IGDB, ScreenScraper, TheGamesDB, and Libretro/LaunchBox with priority ordering, live rate-limit/quota counters, and a **Test Connection** button.
-* **DAT Verification Catalogs**: Automated daily sync (`No-Intro`, `Redump`, `TOSEC`, `HTGDB / SMDB`, `GameTDB`) and an interactive **Platform × Database × Checksum Matrix** with a searchable `DatEntries` checksum inspector.
+* **DAT Verification Catalogs**: Automated daily sync (`No-Intro`, `Redump`, `TOSEC`, `HTGDB`, `GameTDB`) and an interactive **Platform × Database × Checksum Matrix** with a searchable `DatEntries` checksum inspector.
+* **ROM Hack & Translation Sources**: Automated patch-first lookup queries Romhack Plaza, Internet Archive (including **ROMHacking.net Archive** mirrors), and GitHub Releases.
 * **Gamelist Export**: Automatic `gamelist.xml` generation for EmulationStation / ES-DE / Batocera.
 
 ---
