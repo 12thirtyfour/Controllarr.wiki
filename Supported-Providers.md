@@ -32,10 +32,8 @@ Built-in direct HTTPS indexer for public preservation collections (No-Intro, Red
 * **Deluge**
 * **rTorrent / ruTorrent**
 * **uTorrent**
-* **Vuze / BiglyBT**
 * **Flood**
 * **Aria2**
-* **Hadouken**
 * **Download Station**
 
 ### Direct HTTPS
