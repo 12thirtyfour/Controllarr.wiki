@@ -111,7 +111,7 @@ Controllarr stores its core domain entities in SQLite (`~/.config/Controllarr/co
 | :--- | :--- |
 | `Platforms` | Monitored consoles, add-ons, and handhelds, collection strategies (`1G1R` / `Completionist`), compression preferences, and region hierarchy. |
 | `PlatformTranslations` | Localized platform titles and regional console descriptions. |
-| `Games` | Canonical game and revision entries per platform and region (`1` US, `2` EUR, `3` JPN, `4` Other Regions, `5` Aftermarket & Homebrew, `6` ROM Hacks, `7` Utilities, `8` Books, Magazines, and Samplers, `9` Translations, `0` Unlicensed). |
+| `Games` | Canonical game and revision entries per platform and region (`1` US, `2` EUR, `3` JPN, `4` Other Regions, `5` Aftermarket & Homebrew, `6` ROM Hacks, `7` Utilities, `8` Miscellaneous, `9` Translations, `0` Unlicensed). |
 | `RomFiles` | Verified ROM and optical disc files on disk (`Size`, `RelativePath`, `VerificationStatus`, `Crc32`, `Md5`, `Sha1`, `Sha256`, `ReleaseGroup`). |
 | `PlatformMappings` | Canonical platform and release name alias mappings (`CleanTitle` -> `Platform`). |
 | `DatFiles` & `DatEntries` | No-Intro, Redump, TOSEC, Libretro DAT, MAME Software List, and HTGDB/SMDB cryptographic hash (`CRC32`, `MD5`, `SHA1`, `SHA256`) catalog headers and ROM records. |
