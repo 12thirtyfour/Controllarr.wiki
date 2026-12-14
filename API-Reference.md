@@ -45,7 +45,7 @@ You can pass your API key in two ways:
 
 ### 💾 ROM Files (`/api/v3/romfile`, `/api/v5/romfile`)
 * `GET /api/v5/romfile?seriesId={platformId}`: List all ingested ROM files and disc images for a platform.
-* `GET /api/v5/romfile/{id}`: Retrieve detailed ROM file metadata, size, quality/verification state, and relative path.
+* `GET /api/v5/romfile/{id}`: Retrieve detailed ROM file metadata, size, verification state, and relative path.
 * `DELETE /api/v5/romfile/{id}`: Delete a ROM file from disk and library.
 
 ### 🗂️ Metadata Sources, `gamelist.xml` Assets & Local DAT/SMDB Import (`/api/v3/gamemetadata`, `/api/v5/gamemetadata`)
@@ -65,10 +65,11 @@ You can pass your API key in two ways:
 * `GET /api/v3/virtuallibrary`: List configured virtual libraries (`MiSTer`, `RetroArch`, `AnaloguePocket`, `OnionOS`, `Batocera`, `ES-DE`).
 * `POST /api/v3/virtuallibrary/{id}/sync`: Synchronize non-destructive symlinks/hardlinks for a virtual library target.
 
-### 📤 SD Card Exporter (`/api/v3/sdcardexport`)
+### 📤 SD Card Exporter & Save Sync (`/api/v3/sdcardexport`, `/api/v3/savesync`)
 * `GET /api/v3/sdcardexport/profiles`: List available hardware target profiles (MiSTer, Analogue Pocket, OnionOS, GarlicOS, EverDrive, ODEs).
-* `POST /api/v3/sdcardexport/start`: Start an SD card export task.
+* `POST /api/v3/sdcardexport/start`: Start an SD card export task (supports `IncludeSaves` for automatic native C# `save-file-converter` save conversion across MiSTer, EverDrive, Analogue Pocket, and handhelds).
 * `GET /api/v3/sdcardexport/status/{taskId}`: Monitor transfer progress, bytes written, and estimated time remaining.
+* `POST /api/v3/savesync/*`: Preview and execute bidirectional save synchronization between your library and an attached SD card or handheld volume.
 
 ### 🏆 RetroAchievements (`/api/v3/retroachievements`)
 * `GET /api/v3/retroachievements/library`: Retrieve live player completion progress across your game library.
@@ -91,7 +92,7 @@ You can pass your API key in two ways:
   * `{"name": "UpdateDatCatalogs"}`: Trigger immediate online sync of No-Intro, Redump, TOSEC, SMDB, and NSWDB DAT catalogs.
 
 ### ⚙️ Media Management & Naming Settings (`/api/v5/settings/naming`, `/api/v5/settings/mediamanagement`)
-* `GET /api/v5/settings/naming`: Retrieve unified path and naming configuration (`standardGameFormat`, `dailyGameFormat`, `renameGames`, `colonReplacementFormat`, `multiGameStyle`).
+* `GET /api/v5/settings/naming`: Retrieve unified path and naming configuration (`standardGameFormat`, `renameGames`, `colonReplacementFormat`, `multiGameStyle`).
 * `PUT /api/v5/settings/naming`: Update naming configuration for cartridge, handheld, and disc-based game organization.
 * `GET /api/v5/settings/naming/examples`: Generate real-time filename sample previews based on configured naming tokens.
 * `GET /api/v5/settings/mediamanagement`: Retrieve file management options (`autoUnmonitorPreviouslyDownloadedGames`, `gameTitleRequired`, `copyUsingHardlinks`, `recycleBin`).
@@ -110,10 +111,10 @@ Controllarr stores its core domain entities in SQLite (`~/.config/Controllarr/co
 | :--- | :--- |
 | `Platforms` | Monitored consoles, add-ons, and handhelds, collection strategies (`1G1R` / `Completionist`), compression preferences, and region hierarchy. |
 | `PlatformTranslations` | Localized platform titles and regional console descriptions. |
-| `Games` | Canonical game and revision entries per platform and region (`1` USA, `2` Europe, `3` Japan, `4` World, `5` Homebrew, `6` Hacks & Translations, `7` Other, `0` Unlicensed). |
-| `RomFiles` | Verified ROM and optical disc files on disk (`Size`, `RelativePath`, `Quality`, `ReleaseGroup`, `MediaInfo`). |
+| `Games` | Canonical game and revision entries per platform and region (`1` US, `2` EUR, `3` JPN, `4` Other Regions, `5` Aftermarket & Homebrew, `6` ROM Hacks, `7` Utilities, `8` Books, Magazines, and Samplers, `9` Translations, `0` Unlicensed). |
+| `RomFiles` | Verified ROM and optical disc files on disk (`Size`, `RelativePath`, `VerificationStatus`, `Crc32`, `Md5`, `Sha1`, `Sha256`, `ReleaseGroup`). |
 | `PlatformMappings` | Canonical platform and release name alias mappings (`CleanTitle` -> `Platform`). |
-| `DatFiles` & `DatEntries` | No-Intro, Redump, TOSEC, and HTGDB/SMDB cryptographic hash (`CRC32`, `MD5`, `SHA1`, `SHA256`) catalog headers and ROM records. |
+| `DatFiles` & `DatEntries` | No-Intro, Redump, TOSEC, Libretro DAT, MAME Software List, and HTGDB/SMDB cryptographic hash (`CRC32`, `MD5`, `SHA1`, `SHA256`) catalog headers and ROM records. |
 
 ---
 

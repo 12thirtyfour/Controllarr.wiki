@@ -40,8 +40,11 @@ A configured root folder path no longer exists on disk or is not mounted. Reconn
 ### Empty Root Folder
 A root folder exists but appears empty (often indicating an unmounted network share or USB drive). Verify your mount before running disk scans to avoid marking ROMs as missing.
 
-### Series Mount RO
-*(Platform Mount Read-Only)* A platform directory is mounted read-only. Controllarr cannot import, rename, or write metadata files until write permissions are restored.
+### Platform Mount Read-Only
+A platform directory is mounted read-only. Controllarr cannot import, rename, or write metadata files until write permissions are restored.
+
+### Library Triage
+Unmapped, misfiled, duplicate, or corrupt ROM files were detected inside one or more platform folders. Use the Library Index alert banner or open **Library Triage** on the affected Platform Details page to move, delete, or ignore them.
 
 ### Cannot Write Recycle Bin
 Controllarr cannot write to the configured Recycling Bin directory. Check filesystem permissions or update the Recycling Bin path under **Settings → Media Management**.

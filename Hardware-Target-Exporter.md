@@ -66,6 +66,7 @@ Titles starting with numbers or symbols are cleanly routed into `# - Numbers/` f
 6. **Options**:
    * *Copy System BIOS*: Automatically transfers verified BIOS files from your library to the target firmware folder.
    * *Copy Media & `gamelist.xml`*: Automatically copies downloaded `<Platform>/media/{box2d,box3d,screenshots,titlescreens,marquee,videos,manuals}/*` artwork and `<Platform>/gamelist.xml` to the target SD card platform directory.
+   * *Include & Convert Save Files*: Automatically converts save files between emulator/hardware formats using Controllarr's native C# `save-file-converter` engine (supporting MiSTer, EverDrive, Analogue Pocket, OnionOS/RetroArch, GBA, N64, SNES, NES, Genesis, PS1, Saturn, and more).
    * *FAT32 Split*: Enable automatic alphabetical subfolder grouping.
    * *Playlist (.m3u) Generation*: Generates playlists for multi-disc games.
-7. Click **Start Export**: Controllarr shows live transfer progress, verifies copied file sizes, and safely unmounts when finished.
+7. Click **Start Export**: Controllarr shows live transfer progress, verifies copied file sizes, and safely unmounts when finished. Use **Save Sync** on the export page to synchronize save files bidirectionally between your SD card and library.

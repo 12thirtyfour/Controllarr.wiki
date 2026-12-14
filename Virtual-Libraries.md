@@ -1,6 +1,6 @@
 # Virtual Libraries (Symlinks)
 
-In traditional media managers, "Quality Profiles" governed video resolutions and bitrates. Controllarr replaces Quality Profiles with **Virtual Libraries**—a directory symlink architecture designed specifically for retro gaming hardware, handheld OSs, and emulation frontends.
+**Virtual Libraries** provide a non-destructive directory symlink architecture designed specifically for retro gaming hardware, handheld OSs, and emulation frontends.
 
 Virtual Libraries allow you to maintain a single, canonical ROM library on storage while simultaneously exposing target-specific directory trees for devices like **MiSTer FPGA**, **RetroArch**, **Analogue Pocket**, **OnionOS**, **Batocera**, **ES-DE (EmulationStation Desktop Edition)**, and **EverDrive**.
 
@@ -45,8 +45,7 @@ Optical disc games stored as multi-disc collections or extracted game folders (e
 Virtual Libraries are configured and managed in **Settings** → **Virtual Libraries** (accessible at `/settings/profiles`).
 
 ### Automatic Synchronization
-Virtual Libraries are automatically synchronized and updated whenever:
-* A new ROM is ingested or imported.
+When **`AutoSyncOnImport`** is enabled on a Virtual Library, Controllarr automatically runs a debounced sync whenever a new ROM is imported. Virtual Libraries also stay in sync when:
 * A platform scan or library refresh executes.
 * File structures, revisions, or region preferences are updated.
 

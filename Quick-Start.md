@@ -1,9 +1,5 @@
 # Quick Start Tutorial
 
-> [!WARNING]
-> **Release Candidate (`v1.0.0-rc.4.5`) — Do Not Use on an Established Library**  
-> Controllarr is currently in **Release Candidate (`v1.0.0-rc.4.5`)**. Do **not** trust pre-release builds with an already established ROM or game library. Always test using a **separate copy** of your library to prevent any potential file loss until a final stable build (`v1.0.0+`) is released and verified across a broader user base.
-
 This guide takes you through setting up Controllarr, adding your first game console, scanning your existing collection, and downloading or playing a title.
 
 ---
@@ -82,11 +78,11 @@ Controllarr can automatically acquire missing titles from three distinct sources
 
 ## Step 6: Search & Add Games
 
-1. Click the **Search** icon in the top navigation bar.
+1. Click the **Search** icon in the top navigation bar (or press **`Ctrl+K`** / **`/`** anywhere for Global Quick-Jump Search across added platforms and individual games).
 2. Type the name of a title (e.g., *Chrono Trigger* or *Metal Gear Solid*).
 3. Controllarr displays matching titles across all platforms.
 4. Click **+ Add & Search**: Controllarr will auto-provision the platform if not already monitored, dispatch searches across your indexers according to your protocol priority, and notify you when the game is verified and ready.
-5. **Platform-Wide Collections vs. Single ROMs**: On any platform details page, **Search Monitored** searches for individual monitored ROMs, while **Collection Search** queries indexers for full platform packs, complete sets (`@NES2.0`, `[Nintendo - Nintendo 64`, etc.), and 1G1R archives. Multi-game `.zip` collection archives are automatically extracted and verified per-ROM on import.
+5. **Platform-Wide Collections vs. Single ROMs**: On any platform details page, **Search Monitored** searches for individual monitored ROMs (with automatic collection-search fallback for pack-only platforms), while **Collection Search** queries indexers for full platform packs, complete sets (`@NES2.0`, `[Nintendo - Nintendo 64`, etc.), and 1G1R archives. Multi-game `.zip` collection archives are automatically extracted and verified per-ROM on import.
 
 ---
 

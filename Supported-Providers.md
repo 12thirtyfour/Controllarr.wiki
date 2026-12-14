@@ -15,6 +15,9 @@ Torznab / Prowlarr indexers supporting console game searches, multi-file collect
 ### Internet Archive (`InternetArchive`)
 Built-in direct HTTPS indexer for public preservation collections (No-Intro, Redump, TOSEC, HTGDB/SMDB, and single-item archives).
 
+### Direct Community Sources (Built-In)
+**Lexaloffle BBS** (PICO-8) and **Uzebox.org** (Uzebox) are queried automatically after your configured indexers when searching those platforms—no manual indexer setup required.
+
 ---
 
 ## Download Clients
@@ -53,6 +56,6 @@ Configure priority order, API credentials, and live quota monitoring under **Set
 
 ## Notifications & Connections
 
-Controllarr supports notifications for **Game Grabbed**, **ROM Imported**, **Upgrade**, **Health Issues**, and **Updates** via:
+Controllarr supports notifications for **Game Grabbed**, **ROM Imported**, **Health Issues**, and **Updates** via:
 
-* Discord, Slack, Telegram, Pushover, Gotify, Ntfy, Webhook, Email, Plex/Emby/Jellyfin/Kodi triggers, and Custom Scripts.
+* Discord, Slack, Telegram, Pushover, Gotify, Ntfy, Webhook, Email, and Custom Scripts.
