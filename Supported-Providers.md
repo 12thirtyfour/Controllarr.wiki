@@ -13,7 +13,7 @@ Standard Newznab API indexers configured for console categories (`1000` Console 
 Torznab / Prowlarr indexers supporting console game searches, multi-file collection packs, and ROM release parsing.
 
 ### Internet Archive (`InternetArchive`)
-Built-in direct HTTPS indexer for public preservation collections (No-Intro, Redump, TOSEC, HTGDB/SMDB, and single-item archives).
+Built-in direct HTTPS indexer for public preservation collections (No-Intro, Redump, TOSEC, HTGDB, and single-item archives).
 
 ### Direct Community Sources (Built-In)
 **Lexaloffle BBS** (PICO-8) and **Uzebox.org** (Uzebox) are queried automatically after your configured indexers when searching those platforms—no manual indexer setup required.

@@ -48,12 +48,12 @@ You can pass your API key in two ways:
 * `GET /api/v5/romfile/{id}`: Retrieve detailed ROM file metadata, size, verification state, and relative path.
 * `DELETE /api/v5/romfile/{id}`: Delete a ROM file from disk and library.
 
-### 🗂️ Metadata Sources, `gamelist.xml` Assets & Local DAT/SMDB Import (`/api/v3/gamemetadata`, `/api/v5/gamemetadata`)
+### 🗂️ Metadata Sources, `gamelist.xml` Assets & Local DAT/HTGDB Import (`/api/v3/gamemetadata`, `/api/v5/gamemetadata`)
 * `GET /api/v3/gamemetadata/sources`: Retrieve enabled metadata providers (`enableNoIntroLibretro`, `enableHtgdbSmdb`, `enableLaunchBox`, `enableIgdb`, `enableScreenScraper`, `enableTheGamesDb`) and credentials.
 * `POST /api/v3/gamemetadata/sources`: Save metadata provider configuration and credentials.
 * `GET /api/v3/gamemetadata/assets`: Retrieve media asset scraping and `gamelist.xml` generation settings.
 * `POST /api/v3/gamemetadata/assets`: Save media asset toggles and trigger `gamelist.xml` synchronization across all platforms.
-* `GET /api/v3/gamemetadata/dats`: List all locally cached No-Intro/Redump/TOSEC `.dat` and SmokeMonster HTGDB `.txt`/`.smdb` catalogs in `DatFiles`.
+* `GET /api/v3/gamemetadata/dats`: List all locally cached No-Intro/Redump/TOSEC `.dat` and HTGDB `.txt`/`.smdb` catalogs in `DatFiles`.
 * `POST /api/v3/gamemetadata/dats/import`: Parse and import a local Logiqx XML `.dat`, ClrMamePro `.dat`, or tab-delimited `.txt`/`.smdb` file into `DatFiles` and `DatEntries`.
 
 ### 🧩 Platform BIOS Files (`/api/v3/bios`)
@@ -89,7 +89,7 @@ You can pass your API key in two ways:
   * `{"name": "PlatformCollectionSearch", "seriesId": <id>}`: Query indexers specifically for full romsets and complete platform packs.
   * `{"name": "PlatformSearch", "seriesId": <id>}`: Search all monitored games across a platform.
   * `{"name": "EpisodeSearch", "episodeIds": [<id>]}`: Search for a specific game release.
-  * `{"name": "UpdateDatCatalogs"}`: Trigger immediate online sync of No-Intro, Redump, TOSEC, SMDB, and NSWDB DAT catalogs.
+  * `{"name": "UpdateDatCatalogs"}`: Trigger immediate online sync of No-Intro, Redump, TOSEC, HTGDB, and NSWDB DAT catalogs.
 
 ### ⚙️ Media Management & Naming Settings (`/api/v5/settings/naming`, `/api/v5/settings/mediamanagement`)
 * `GET /api/v5/settings/naming`: Retrieve unified path and naming configuration (`standardGameFormat`, `renameGames`, `colonReplacementFormat`, `multiGameStyle`).
@@ -114,7 +114,7 @@ Controllarr stores its core domain entities in SQLite (`~/.config/Controllarr/co
 | `Games` | Canonical game and revision entries per platform and region (`1` US, `2` EUR, `3` JPN, `4` Other Regions, `5` Aftermarket & Homebrew, `6` ROM Hacks, `7` Utilities, `8` Miscellaneous, `9` Translations, `0` Unlicensed). |
 | `RomFiles` | Verified ROM and optical disc files on disk (`Size`, `RelativePath`, `VerificationStatus`, `Crc32`, `Md5`, `Sha1`, `Sha256`, `ReleaseGroup`). |
 | `PlatformMappings` | Canonical platform and release name alias mappings (`CleanTitle` -> `Platform`). |
-| `DatFiles` & `DatEntries` | No-Intro, Redump, TOSEC, Libretro DAT, MAME Software List, and HTGDB/SMDB cryptographic hash (`CRC32`, `MD5`, `SHA1`, `SHA256`) catalog headers and ROM records. |
+| `DatFiles` & `DatEntries` | No-Intro, Redump, TOSEC, Libretro DAT, MAME Software List, and HTGDB cryptographic hash (`CRC32`, `MD5`, `SHA1`, `SHA256`) catalog headers and ROM records. |
 
 ---
 

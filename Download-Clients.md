@@ -33,7 +33,7 @@ To prevent Controllarr downloads from mingling with movies, music, or television
    * **Credentials**: Username and password / API Key / S3 keys.
    * **Category**: Set to **`ROMs`** (default) or custom categories such as **`games`** or **`controllarr`**.
 4. Click **Test** to ensure Controllarr can communicate with your client, then click **Save**.
-   * **Allow Full Game Packages** (*Internet Archive only*): When enabled (default), permits Controllarr to acquire full platform sets (.zip / .7z / HTGDB / SMDB / 1G1R) from Internet Archive when a significant portion of a platform library is missing.
+   * **Allow Full Game Packages** (*Internet Archive only*): When enabled (default), permits Controllarr to acquire full platform sets (.zip / .7z / HTGDB / 1G1R) from Internet Archive when a significant portion of a platform library is missing.
 
 ---
 

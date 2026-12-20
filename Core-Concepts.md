@@ -52,7 +52,7 @@ Controllarr partitions platform catalogs following the **Hardware Target Game Da
 
 ### Strict DAT/DB-Only Region Assignment & Cross-DB Fallback
 Controllarr assigns regions strictly from authoritative DAT/DB metadata — **zero heuristic guessing** from language tags (`(Ja)`, `(En,Fr,De)`), unparenthesized title substrings, or GameTDB `gameId` characters:
-* **HTGDB / SMDB Priority**: When a verified ROM matches a SmokeMonster HTGDB/SMDB manifest entry, Controllarr honors its authoritative folder/category region classification first.
+* **HTGDB Priority**: When a verified ROM matches a HTGDB manifest entry, Controllarr honors its authoritative folder/category region classification first.
 * **Cross-DB Fallback**: If HTGDB does not cover a platform or lacks an explicit region for a hash (e.g., Nintendo Switch), Controllarr automatically falls back via cross-DB hash matching to the next verification database's explicit region metadata (`DatEntry.Region`, Logiqx XML `<region>` / `<release region>`, ClrMamePro `region`, or parenthesized DAT region tags in No-Intro, Redump, NSWDB, or TOSEC).
 * **Strict Default**: If no verification database provides an explicit region, entries default strictly to **Other Regions** rather than guessing `US` or fabricating `(World)`.
 

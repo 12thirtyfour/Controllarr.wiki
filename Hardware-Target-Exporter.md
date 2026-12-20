@@ -11,7 +11,7 @@ Different flash carts, FPGA cores, and handheld operating systems expect complet
 * **Inconsistent Directory Names**: SNES ROMs might be expected in `/snes/` on EverDrive, `/SNES/` on MiSTer, `/Assets/snes/common/` on Analogue Pocket, or `/Roms/SFC/` on OnionOS.
 * **Missing BIOS Dependencies**: Optical disc and 32-bit cores fail silently if system BIOS files aren't placed in system-specific firmware folders.
 
-Controllarr solves this using rules from the **Hardware Target Game Database (HTGDB / SMDB)** by SmokeMonster and Frédéric Mahé.
+Controllarr solves this using rules from the **Hardware Target Game Database (HTGDB)** by SmokeMonster and Frédéric Mahé.
 
 ---
 

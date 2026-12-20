@@ -68,7 +68,7 @@ Under **Settings → Collection Settings**, configure:
 Under **Settings → Metadata & Verification**, configure:
 
 * **Metadata Scrapers**: IGDB, ScreenScraper, TheGamesDB, and Libretro/LaunchBox with priority ordering, live rate-limit/quota counters, and a **Test Connection** button.
-* **DAT Verification Catalogs**: Automated daily sync (`No-Intro`, `Redump`, `TOSEC`, `Libretro DAT`, `MAME Software Lists`, `HTGDB / SMDB`, `GameTDB`) with supplemental zero-duplicate title ingestion and an interactive **Platform × Database × Checksum Matrix** with a searchable `DatEntries` checksum inspector.
+* **DAT Verification Catalogs**: Automated daily sync (`No-Intro`, `Redump`, `TOSEC`, `Libretro DAT`, `MAME Software Lists`, `HTGDB`, `GameTDB`) with supplemental zero-duplicate title ingestion and an interactive **Platform × Database × Checksum Matrix** with a searchable `DatEntries` checksum inspector.
 * **ROM Hack & Translation Sources**: Automated patch-first lookup queries Romhack Plaza, Internet Archive (including **ROMHacking.net Archive** mirrors), and GitHub Releases.
 * **Gamelist Export**: Automatic `gamelist.xml` generation for EmulationStation / ES-DE / Batocera.
 
